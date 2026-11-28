@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
 
 from ..core.principal import assert_organization_access
+from ..core.scan_policy import assert_scan_action_allowed
 from ..core.security import get_current_user
 from ..permissions.service import organization_dependency, require_capability
 from ..runtime import get_runtime
@@ -54,7 +55,9 @@ async def register_linen(payload: RegisterLinenRequest, principal=Depends(get_cu
     dependencies=[Depends(require_capability("record_scans"))],
 )
 async def record_scan(payload: ScanRequest, principal=Depends(get_current_user)) -> dict:
-    return await get_runtime().linen_service.record_scan(payload.model_dump(), principal)
+    document = payload.model_dump()
+    document["action"] = assert_scan_action_allowed(principal, payload.action)
+    return await get_runtime().linen_service.record_scan(document, principal)
 
 
 @router.post(
@@ -65,9 +68,12 @@ async def record_batch_scans(
     payload: BatchScanRequest, principal=Depends(get_current_user)
 ) -> dict:
     service = get_runtime().linen_service
-    results = [
-        await service.record_scan(scan.model_dump(), principal) for scan in payload.scans
-    ]
+    documents = []
+    for scan in payload.scans:
+        document = scan.model_dump()
+        document["action"] = assert_scan_action_allowed(principal, scan.action)
+        documents.append(document)
+    results = [await service.record_scan(document, principal) for document in documents]
     outcomes: dict[str, int] = {}
     for result in results:
         outcome = str(result.get("result") or "unknown")

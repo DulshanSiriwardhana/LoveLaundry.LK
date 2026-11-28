@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import {
   captureReaderReads,
   completeScanSession,
@@ -23,6 +23,17 @@ import {
   type TagAlertRow,
 } from "./api";
 import { actorId, getSession, logout, type SessionUser } from "./auth";
+import {
+  EXCEPTION_ACTIONS,
+  SCAN_ACTIONS,
+  actionLabel,
+  allowedActions,
+  canUseApp,
+  detectSide,
+  isActionAllowed,
+  lockReason,
+  resolveAction,
+} from "./access";
 import { LoginScreen } from "./LoginScreen";
 import { ThemeSwitcher } from "./ll-theme";
 import { LiveTag } from "./components/LiveTag";
@@ -46,27 +57,6 @@ const LABELS: Record<Route, string> = {
   exceptions: "Missing & damaged",
   dashboard: "Dashboard",
 };
-
-const SCAN_ACTIONS = [
-  "receive_at_laundry",
-  "sort",
-  "start_washing",
-  "complete_washing",
-  "iron_fold",
-  "inspect",
-  "mark_ready",
-  "dispatch_from_laundry",
-  "report_damaged",
-  "reject",
-  "quarantine",
-];
-
-const EXCEPTION_ACTIONS = [
-  "report_missing",
-  "report_damaged",
-  "flag_overdue",
-  "investigate",
-];
 
 const CURRENT_PERIOD = new Date().toISOString().slice(0, 7);
 
@@ -148,6 +138,9 @@ function Rows({ rows }: { rows: Array<Record<string, unknown>> }) {
 
 export function App() {
   const [session, setSession] = useState<SessionUser | null>(() => getSession());
+  const side = useMemo(() => detectSide(session), [session]);
+  const canOperate = canUseApp(side);
+  const availableActions = useMemo(() => allowedActions(side), [side]);
   // The API layer signals a confirmed session expiry; clear the in-memory
   // session so the login screen renders without a full page reload.
   useEffect(() => {
@@ -198,8 +191,63 @@ export function App() {
     action: "report_damaged",
   });
 
+  // A selection made under an earlier session must never survive into a submit
+  // handler. The verified side, not the dropdown value, is the authority.
+  useEffect(() => {
+    const nextScanAction = resolveAction(side, scanDraft.action);
+    if (nextScanAction !== scanDraft.action) {
+      setScanDraft((draft) => ({ ...draft, action: nextScanAction }));
+    }
+    const nextBulkAction = resolveAction(side, bulkDraft.action);
+    if (nextBulkAction !== bulkDraft.action) {
+      setBulkDraft((draft) => ({ ...draft, action: nextBulkAction }));
+    }
+    const nextExceptionAction = isActionAllowed(side, exceptionDraft.action)
+      ? exceptionDraft.action
+      : (EXCEPTION_ACTIONS.find((action) => isActionAllowed(side, action)) ?? "");
+    if (nextExceptionAction !== exceptionDraft.action) {
+      setExceptionDraft((draft) => ({ ...draft, action: nextExceptionAction }));
+    }
+  }, [side, scanDraft.action, bulkDraft.action, exceptionDraft.action]);
+
+  const validatedScanAction = useCallback(
+    (requested: string): string | null => {
+      const action = resolveAction(side, requested);
+      if (action !== requested) {
+        setScanDraft((draft) => ({ ...draft, action }));
+      }
+      if (!action) {
+        setError(lockReason(side));
+        return null;
+      }
+      return action;
+    },
+    [side],
+  );
+
+  const validatedBulkAction = useCallback(
+    (requested: string): string | null => {
+      const action = resolveAction(side, requested);
+      if (action !== requested) {
+        setBulkDraft((draft) => ({ ...draft, action }));
+      }
+      if (!action) {
+        setError(lockReason(side));
+        return null;
+      }
+      return action;
+    },
+    [side],
+  );
+
+  const requireOperationalAccess = (): boolean => {
+    if (canOperate) return true;
+    setError(lockReason(side));
+    return false;
+  };
+
   const load = useCallback(async () => {
-    if (!session) {
+    if (!session || !canOperate) {
       return;
     }
     setLoading(true);
@@ -232,7 +280,7 @@ export function App() {
     } finally {
       setLoading(false);
     }
-  }, [period, route, session]);
+  }, [period, route, session, canOperate]);
 
   useEffect(() => {
     void load();
@@ -259,6 +307,7 @@ export function App() {
   };
 
   const saveMovement = async () => {
+    if (!requireOperationalAccess()) return;
     if (!movement.movement_id.trim() || !movement.linen_id.trim()) {
       setError("Movement and linen identifiers are required.");
       return;
@@ -290,6 +339,9 @@ export function App() {
 
   const submitItemScan = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!requireOperationalAccess()) return;
+    const action = validatedScanAction(scanDraft.action);
+    if (!action) return;
     const identifier = scanDraft.identifier.trim();
     if (!identifier) {
       setError("Scan or enter a QR identifier, linen ID, or RFID EPC.");
@@ -303,7 +355,7 @@ export function App() {
         scan_id: newScanId("LAUNDRY"),
         identifier,
         method: scanDraft.method,
-        action: scanDraft.action,
+        action,
         organization_id: organizationFor(session),
         scanner_id: actorId(),
         workflow_reference: scanDraft.workflow_reference.trim(),
@@ -325,6 +377,9 @@ export function App() {
 
   const startSession = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!requireOperationalAccess()) return;
+    const action = validatedBulkAction(bulkDraft.action);
+    if (!action) return;
     setSaving(true);
     setError(null);
     setNotice(null);
@@ -337,7 +392,7 @@ export function App() {
       await startScanSession({
         session_id: sessionId,
         organization_id: organizationFor(session),
-        action: bulkDraft.action,
+        action,
         reader_id: bulkDraft.reader_id.trim(),
         expected_linen_ids: expected,
         expected_count: expected.length,
@@ -354,6 +409,7 @@ export function App() {
   };
 
   const submitBulkReads = async () => {
+    if (!requireOperationalAccess()) return;
     const epcs = bulkDraft.epcs
       .split(/[\n,;\s]+/)
       .map((value) => value.trim())
@@ -385,6 +441,7 @@ export function App() {
   };
 
   const captureBulk = async () => {
+    if (!requireOperationalAccess()) return;
     if (!bulkDraft.session_id.trim()) {
       setError("An active session ID is required before capturing from a reader.");
       return;
@@ -411,6 +468,7 @@ export function App() {
   };
 
   const showSession = async () => {
+    if (!requireOperationalAccess()) return;
     if (!bulkDraft.session_id.trim()) {
       setError("Enter a session ID to inspect.");
       return;
@@ -429,6 +487,7 @@ export function App() {
   };
 
   const finishSession = async (sessionId: string) => {
+    if (!requireOperationalAccess()) return;
     setError(null);
     setNotice(null);
     try {
@@ -441,6 +500,7 @@ export function App() {
   };
 
   const reconcileSession = async (sessionId: string) => {
+    if (!requireOperationalAccess()) return;
     setError(null);
     try {
       setBulkResult(await reconcileScanSession(sessionId));
@@ -453,6 +513,18 @@ export function App() {
 
   const reportException = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!requireOperationalAccess()) return;
+    const action = isActionAllowed(side, exceptionDraft.action)
+      ? exceptionDraft.action
+      : "";
+    if (!action) {
+      const fallback = EXCEPTION_ACTIONS.find((candidate) =>
+        isActionAllowed(side, candidate),
+      ) ?? "";
+      setExceptionDraft((draft) => ({ ...draft, action: fallback }));
+      setError(lockReason(side));
+      return;
+    }
     const identifier = exceptionDraft.linen_id.trim();
     if (!identifier) {
       setError("Select or enter the linen item involved in the exception.");
@@ -466,7 +538,7 @@ export function App() {
         scan_id: newScanId("EXC"),
         identifier,
         method: "qr",
-        action: exceptionDraft.action,
+        action,
         organization_id: organizationFor(session),
         scanner_id: actorId(),
       });
@@ -481,6 +553,7 @@ export function App() {
   };
 
   const resolveAlert = async (alertId: string) => {
+    if (!requireOperationalAccess()) return;
     setError(null);
     setNotice(null);
     try {
@@ -494,6 +567,33 @@ export function App() {
 
   if (!session) {
     return <LoginScreen onAuthenticated={setSession} />;
+  }
+
+  if (!canOperate) {
+    return (
+      <main className="login-shell">
+        <section className="login-card" aria-label="Access locked">
+          <div style={{ display: "flex", justifyContent: "flex-end" }}>
+            <ThemeSwitcher compact />
+          </div>
+          <div className="login-card__header">
+            <p className="eyebrow">Love Laundry · access control</p>
+            <h1>Access locked</h1>
+          </div>
+          <p role="alert">{lockReason(side)}</p>
+          <p className="muted">
+            Signed in as {session.user_name}. Sign out to use an authorised account.
+          </p>
+          <button
+            className="btn btn--primary btn--block"
+            type="button"
+            onClick={signOut}
+          >
+            Sign out
+          </button>
+        </section>
+      </main>
+    );
   }
 
   const rows = Array.isArray(data) ? (data as Array<Record<string, unknown>>) : [];
@@ -645,9 +745,11 @@ export function App() {
                   setScanDraft({ ...scanDraft, action: event.target.value })
                 }
               >
-                {SCAN_ACTIONS.map((action) => (
+                {SCAN_ACTIONS.filter((action) =>
+                  availableActions.includes(action),
+                ).map((action) => (
                   <option key={action} value={action}>
-                    {action}
+                    {actionLabel(action)}
                   </option>
                 ))}
               </select>
@@ -667,7 +769,7 @@ export function App() {
                 />
               </label>
             ) : null}
-            <button type="submit" disabled={saving}>
+            <button type="submit" disabled={saving || !scanDraft.action}>
               {saving ? "Submitting…" : "Submit scan"}
             </button>
             {scanResult ? (
@@ -729,7 +831,7 @@ export function App() {
                   }
                 />
               </label>
-              <button type="submit" disabled={saving}>
+              <button type="submit" disabled={saving || !bulkDraft.action}>
                 Start session
               </button>
             </form>
@@ -854,14 +956,16 @@ export function App() {
                     setExceptionDraft({ ...exceptionDraft, action: event.target.value })
                   }
                 >
-                  {EXCEPTION_ACTIONS.map((action) => (
+                  {EXCEPTION_ACTIONS.filter((action) =>
+                    availableActions.includes(action),
+                  ).map((action) => (
                     <option key={action} value={action}>
-                      {action}
+                      {actionLabel(action)}
                     </option>
                   ))}
                 </select>
               </label>
-              <button type="submit" disabled={saving}>
+              <button type="submit" disabled={saving || !exceptionDraft.action}>
                 Record exception
               </button>
             </form>

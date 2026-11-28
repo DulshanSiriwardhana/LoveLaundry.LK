@@ -1,9 +1,15 @@
+import type { Action } from '../auth/access'
+
 export interface NavItem {
   path: string
   label: string
   /** The real endpoint this screen will consume. */
   endpoint: string
   blurb: string
+  /** Route lock; `view` is the default for shop sections. */
+  access?: Action
+  /** Placeholder actions shown only when the account is allowed to use them. */
+  actions?: { label: string; access: Action }[]
 }
 
 export const appConfig = {
@@ -30,13 +36,15 @@ export const appConfig = {
       "path": "/quick-bill",
       "label": "Quick bill",
       "endpoint": "POST /shop-bills/quick-bill",
-      "blurb": "Counter sale in a few taps, no customer record required."
+      "blurb": "Counter sale in a few taps, no customer record required.",
+      "actions": [{ "label": "Create quick bill", "access": "bill" }]
     },
     {
       "path": "/day-close",
       "label": "Day close",
       "endpoint": "GET /day-close",
-      "blurb": "Cash counted against what the system recorded."
+      "blurb": "Cash counted against what the system recorded.",
+      "actions": [{ "label": "Close the day", "access": "manage" }]
     }
   ] as NavItem[],
 }

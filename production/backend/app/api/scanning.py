@@ -5,6 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field
 
+from ..core.scan_policy import assert_scan_action_allowed
 from ..core.security import get_current_user
 from ..permissions.service import require_capability
 from ..runtime import get_runtime
@@ -49,7 +50,9 @@ class SubmitReadsRequest(BaseModel):
     dependencies=[Depends(require_capability("record_scans"))],
 )
 async def submit_scan(payload: ScanTransactionRequest, principal=Depends(get_current_user)) -> dict:
-    return await get_runtime().scan_transactions.submit(payload.model_dump(), principal)
+    document = payload.model_dump()
+    document["action"] = assert_scan_action_allowed(principal, payload.action)
+    return await get_runtime().scan_transactions.submit(document, principal)
 
 
 @router.post(
@@ -57,7 +60,9 @@ async def submit_scan(payload: ScanTransactionRequest, principal=Depends(get_cur
     dependencies=[Depends(require_capability("manage_scan_sessions"))],
 )
 async def start_session(payload: StartSessionRequest, principal=Depends(get_current_user)) -> dict:
-    return await get_runtime().scan_sessions.start(payload.model_dump(), principal)
+    document = payload.model_dump()
+    document["action"] = assert_scan_action_allowed(principal, payload.action)
+    return await get_runtime().scan_sessions.start(document, principal)
 
 
 @router.get(

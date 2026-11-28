@@ -1,11 +1,17 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useAuth } from '../auth/AuthContext'
+import { canUseAction } from '../auth/access'
 import { appConfig, type NavItem } from '../config/app'
 
 export function SectionPage({ item }: { item: NavItem }) {
   const { pathname } = useLocation()
   const navigate = useNavigate()
+  const { session } = useAuth()
   const current = appConfig.nav.find((route) => route.path === pathname) ?? item
   const isCurrent = current.path === pathname
+  const visibleNav = appConfig.nav.filter((route) =>
+    canUseAction(session, route.access ?? 'view'),
+  )
 
   function goBack() {
     if (window.history.length > 1) {
@@ -47,6 +53,24 @@ export function SectionPage({ item }: { item: NavItem }) {
           <span className={isCurrent ? 'badge badge--success' : 'badge badge--soft'}>
             {isCurrent ? 'Current page' : 'Available route'}
           </span>
+          {(current.actions ?? []).map((action) => {
+            const allowed = canUseAction(session, action.access)
+            return (
+              <button
+                key={action.label}
+                type="button"
+                className="btn btn--ghost"
+                disabled={!allowed}
+                title={
+                  allowed
+                    ? 'Preview only — no API call in this build'
+                    : 'Not available for this account type'
+                }
+              >
+                {action.label}
+              </button>
+            )
+          })}
           <button type="button" className="btn btn--ghost" onClick={goBack}>Back</button>
         </div>
       </header>
@@ -59,8 +83,8 @@ export function SectionPage({ item }: { item: NavItem }) {
         </article>
         <article className="stat-card">
           <p className="stat-card__label">Routes</p>
-          <p className="stat-card__value">{appConfig.nav.length}</p>
-          <p className="stat-card__foot">Available in this app</p>
+          <p className="stat-card__value">{visibleNav.length}</p>
+          <p className="stat-card__foot">Available to this account</p>
         </article>
         <article className="stat-card">
           <p className="stat-card__label">Account type</p>
@@ -80,7 +104,7 @@ export function SectionPage({ item }: { item: NavItem }) {
           <span className="code-chip">{pathname}</span>
         </div>
         <ul className="route-grid">
-          {appConfig.nav.map((route) => (
+          {visibleNav.map((route) => (
             <li key={route.path}>
               <Link
                 to={route.path}

@@ -60,6 +60,10 @@ ACTION_STAGE = {
     "make_available": AVAILABLE,
     "collect": COLLECTED,
     "dispatch_from_client": DISPATCHED_FROM_CLIENT,
+    # Explicit hotel-side outbound scan. It intentionally shares the same
+    # lifecycle stage as the legacy dispatch action; keeping a distinct action
+    # name lets audit events say exactly which scanner workflow was used.
+    "linen_out": DISPATCHED_FROM_CLIENT,
     "receive_at_laundry": RECEIVED_AT_LAUNDRY,
     "sort": SORTED,
     "start_washing": WASHING,

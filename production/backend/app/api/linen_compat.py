@@ -23,6 +23,7 @@ from ..core.principal import (
     assert_organization_access,
     repository_scope,
 )
+from ..core.scan_policy import allowed_scan_actions, assert_scan_action_allowed
 from ..core.security import get_current_user
 from ..linen.lifecycle import (
     ACTION_STAGE,
@@ -230,11 +231,14 @@ async def linen_transitions(principal=Depends(get_current_user)) -> dict:
     the lifecycle module; this endpoint only serialises it.
     """
 
+    allowed = allowed_scan_actions(principal)
     rules = []
     for stage in STAGES:
         targets = ALLOWED_TRANSITIONS.get(stage, set())
         actions = sorted(
-            action for action, target in ACTION_STAGE.items() if target in targets
+            action
+            for action, target in ACTION_STAGE.items()
+            if target in targets and action in allowed
         )
         rules.append({"from_status": stage, "to_statuses": actions})
     return {"statuses": list(STAGES), "transition_rules": rules, "violation_mode": "block"}
@@ -396,13 +400,14 @@ async def scan_legacy_linen(
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Linen item not found")
     organization_id = str(profile.get("organization_id") or "")
     assert_organization_access(principal, organization_id)
+    action = assert_scan_action_allowed(principal, payload.action)
 
     result = await runtime.linen_service.record_scan(
         {
             "organization_id": organization_id,
             "scan_id": uuid.uuid4().hex,
             "code": profile.get("code") or doc_id,
-            "action": payload.action,
+            "action": action,
             "location": payload.location or "",
             "to_organization_id": payload.location or "",
             "source": "linens-compat",

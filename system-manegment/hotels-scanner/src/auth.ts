@@ -1,15 +1,32 @@
 import { API_BASE, TOKEN_STORAGE_KEY, USER_STORAGE_KEY, buildRequestHeaders } from "./api";
 
+export interface ClientScope {
+  client_type?: string;
+  client_name?: string;
+  laundry_id?: string | null;
+  hotel_id?: string | null;
+  shop_id?: string | null;
+  role?: string;
+  roles?: string[];
+}
+
 export interface SessionUser {
   auth_id?: string;
+  user_id?: string;
   user_name: string;
   status?: string;
+  role?: string;
+  role_id?: string;
   role_ids?: string[];
   permissions?: string[];
   organization_id?: string;
   laundry_id?: string;
   hotel_id?: string;
   shop_id?: string;
+  client_type?: string;
+  client_name?: string;
+  client_scope?: ClientScope;
+  platform_admin?: boolean;
 }
 
 interface LoginResponse {

@@ -1,9 +1,15 @@
+import type { Action } from '../auth/access'
+
 export interface NavItem {
   path: string
   label: string
   /** The real endpoint this screen will consume. */
   endpoint: string
   blurb: string
+  /** Route lock; `view` is the default for client sections. */
+  access?: Action
+  /** Placeholder actions shown only when the account is allowed to use them. */
+  actions?: { label: string; access: Action }[]
 }
 
 export const appConfig = {
@@ -18,7 +24,8 @@ export const appConfig = {
       "path": "/",
       "label": "Overview",
       "endpoint": "GET /client-portal/summary",
-      "blurb": "This month at a glance: pieces in, pieces out, amount due."
+      "blurb": "This month at a glance: pieces in, pieces out, amount due.",
+      "actions": [{ "label": "Export summary", "access": "export" }]
     },
     {
       "path": "/gate-passes",

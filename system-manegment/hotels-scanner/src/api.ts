@@ -1,3 +1,5 @@
+import { wireAction } from "./access";
+
 export interface LinenOperations {
   period: string;
   received: number;
@@ -261,9 +263,11 @@ export function newScanId(prefix = "SCAN"): string {
 }
 
 export function submitScan(payload: ScanTransactionPayload): Promise<ScanResult> {
+  // `linen_out` is the UI's default outbound action; the shared lifecycle
+  // state machine still records it as `dispatch_from_client`.
   return request<ScanResult>("/scan/transactions", {
     method: "POST",
-    body: JSON.stringify(payload),
+    body: JSON.stringify({ ...payload, action: wireAction(payload.action) }),
   });
 }
 

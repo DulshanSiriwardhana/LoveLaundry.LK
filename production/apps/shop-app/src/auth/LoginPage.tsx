@@ -2,10 +2,12 @@ import { useState, type FormEvent } from 'react'
 import { Navigate } from 'react-router-dom'
 import { errorMessage, laundryChoices, type LoginChoice } from '../api/client'
 import { appConfig } from '../config/app'
+import { canAccessApp } from './access'
 import { useAuth } from './AuthContext'
+import { LockedScreen } from './LockedScreen'
 
 export function LoginPage() {
-  const { isAuthenticated, signIn } = useAuth()
+  const { session, isAuthenticated, signIn } = useAuth()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [pending, setPending] = useState(false)
@@ -13,7 +15,8 @@ export function LoginPage() {
   const [choice, setChoice] = useState<LoginChoice | null>(null)
   const [laundryId, setLaundryId] = useState('')
 
-  if (isAuthenticated) return <Navigate to="/" replace />
+  if (isAuthenticated && canAccessApp(session)) return <Navigate to="/" replace />
+  if (isAuthenticated) return <LockedScreen />
 
   const isClient = appConfig.authKind === 'client'
 

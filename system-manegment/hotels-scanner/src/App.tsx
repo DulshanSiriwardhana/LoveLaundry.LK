@@ -20,6 +20,14 @@ import {
   type ScanMethod,
   type TransitionCatalogue,
 } from "./api";
+import {
+  accessDecisionFor,
+  actionDenial,
+  DEFAULT_SCAN_ACTION,
+  EXCEPTION_ACTIONS,
+  labelForAction,
+  wireAction,
+} from "./access";
 import { actorId, getSession, logout, type SessionUser } from "./auth";
 import { LiveTag } from "./components/LiveTag";
 import { LoginScreen } from "./LoginScreen";
@@ -73,19 +81,6 @@ interface QrVerification {
   status: string;
   clientName: string;
 }
-
-const SCAN_ACTIONS = [
-  "assign",
-  "make_available",
-  "collect",
-  "dispatch_from_client",
-  "receive_at_client",
-  "return_to_circulation",
-  "report_missing",
-  "report_damaged",
-  "flag_overdue",
-  "investigate",
-];
 
 const CURRENT_PERIOD = new Date().toISOString().slice(0, 7);
 
@@ -169,6 +164,40 @@ function LinenTagChip({ code, fallback = "linen" }: { code?: string; fallback?: 
   );
 }
 
+/** Terminal screen for laundry staff and unrecognised session sides. */
+function AccessLockedScreen({
+  session,
+  reason,
+  onSignOut,
+}: {
+  session: SessionUser;
+  reason: string;
+  onSignOut: () => void;
+}) {
+  return (
+    <main className="login-shell">
+      <section className="login-card" role="alert" aria-labelledby="access-locked-title">
+        <div style={{ display: "flex", justifyContent: "flex-end" }}>
+          <ThemeSwitcher compact />
+        </div>
+        <div className="login-card__header">
+          <span className="login-mark" aria-hidden="true">LL</span>
+          <p className="eyebrow">Love Laundry · secure access</p>
+          <h1 id="access-locked-title">Access locked</h1>
+        </div>
+        <p>{reason || "This account cannot use the hotel scanner."}</p>
+        <p className="muted">
+          Signed in as {session.client_name || session.user_name}
+          {session.client_type ? ` · ${session.client_type}` : ""}. No scans can be submitted.
+        </p>
+        <button type="button" className="btn btn--primary btn--block" onClick={onSignOut}>
+          Sign out
+        </button>
+      </section>
+    </main>
+  );
+}
+
 export function App() {
   const [session, setSession] = useState<SessionUser | null>(() => getSession());
   // The API layer signals a confirmed session expiry; clear the in-memory
@@ -178,6 +207,12 @@ export function App() {
     window.addEventListener("ll:session-expired", onExpired);
     return () => window.removeEventListener("ll:session-expired", onExpired);
   }, []);
+
+  // Recomputed every render so a stale action in a draft cannot outlive a
+  // session whose side has changed.
+  const access = accessDecisionFor(session);
+  const deny = (action: string): string | null =>
+    actionDenial(access.side, action, access.reason);
 
   const [route, setRoute] = useState<Route>("operations");
   const qrRoute = isQrRoute(route) ? route : null;
@@ -203,10 +238,14 @@ export function App() {
     period: CURRENT_PERIOD,
     reason: "",
   });
-  const [scanDraft, setScanDraft] = useState({
-    method: "qr" as ScanMethod,
+  const [scanDraft, setScanDraft] = useState<{
+    method: ScanMethod;
+    identifier: string;
+    action: string;
+  }>({
+    method: "qr",
     identifier: "",
-    action: "dispatch_from_client",
+    action: DEFAULT_SCAN_ACTION,
   });
   const [qrBatchDraft, setQrBatchDraft] = useState("");
   const [qrVerifyDraft, setQrVerifyDraft] = useState("");
@@ -310,6 +349,11 @@ export function App() {
   };
 
   const saveMovement = async () => {
+    const denied = deny(DEFAULT_SCAN_ACTION);
+    if (denied) {
+      setError(denied);
+      return;
+    }
     if (!movement.movement_id.trim() || !movement.linen_id.trim()) {
       setError("Movement and linen identifiers are required.");
       return;
@@ -341,6 +385,11 @@ export function App() {
 
   /** Queue one tag read and verify it without mutating linen state. */
   const queueCode = useCallback(async (raw: string, action: string) => {
+    const denied = deny(action);
+    if (denied) {
+      setError(denied);
+      return;
+    }
     const code = normaliseCode(raw);
     if (!code) return;
     setSessionRows((rows) => {
@@ -357,7 +406,7 @@ export function App() {
       const violation = transitionViolation(
         catalogue,
         profile.status || profile.current_stage,
-        action,
+        wireAction(action),
       );
       setSessionRows((rows) =>
         rows.map((row) =>
@@ -384,19 +433,29 @@ export function App() {
         ),
       );
     }
-  }, [catalogue]);
+  }, [catalogue, access.side, access.reason]);
 
   /** Keyboard-wedge path: clear the input and keep focus on the scanner. */
   const recordTag = useCallback(async (raw: string) => {
     const code = normaliseCode(raw);
     if (!code) return;
+    const denied = deny(scanDraft.action);
+    if (denied) {
+      setError(denied);
+      return;
+    }
     setScanDraft((draft) => ({ ...draft, identifier: "" }));
     requestAnimationFrame(() => scanInputRef.current?.focus());
     await queueCode(raw, scanDraft.action);
-  }, [queueCode, scanDraft.action]);
+  }, [queueCode, scanDraft.action, access.side, access.reason]);
 
   /** Paste many QR payloads (one per line) into the same scan session. */
   const queueQrBatch = async () => {
+    const denied = deny(scanDraft.action);
+    if (denied) {
+      setError(denied);
+      return;
+    }
     const codes = Array.from(
       new Set(
         qrBatchDraft
@@ -445,6 +504,13 @@ export function App() {
 
   /** Submit all queued, verified tags as one batch of transaction scans. */
   const commitSession = async () => {
+    // Re-check the action at submit time: the draft may be stale if the side
+    // changed while tags were queued.
+    const denied = deny(scanDraft.action);
+    if (denied) {
+      setError(denied);
+      return;
+    }
     const pending = sessionRows.filter(
       (row) => row.outcome === "queued" && !row.blocked,
     );
@@ -489,6 +555,11 @@ export function App() {
   };
 
   const submitBulkReads = async () => {
+    const denied = deny(DEFAULT_SCAN_ACTION);
+    if (denied) {
+      setError(denied);
+      return;
+    }
     const epcs = bulkDraft.epcs
       .split(/[\n,;\s]+/)
       .map((value) => value.trim())
@@ -520,6 +591,11 @@ export function App() {
   };
 
   const captureBulk = async () => {
+    const denied = deny(DEFAULT_SCAN_ACTION);
+    if (denied) {
+      setError(denied);
+      return;
+    }
     if (!bulkDraft.session_id.trim()) {
       setError("A session ID is required before capturing from a reader.");
       return;
@@ -546,6 +622,11 @@ export function App() {
   };
 
   const showSession = async () => {
+    const denied = deny(DEFAULT_SCAN_ACTION);
+    if (denied) {
+      setError(denied);
+      return;
+    }
     if (!bulkDraft.session_id.trim()) {
       setError("Enter a session ID to inspect.");
       return;
@@ -564,6 +645,11 @@ export function App() {
   };
 
   const reconcileSession = async (sessionId: string) => {
+    const denied = deny(DEFAULT_SCAN_ACTION);
+    if (denied) {
+      setError(denied);
+      return;
+    }
     setError(null);
     try {
       setBulkResult(await reconcileScanSession(sessionId));
@@ -576,6 +662,11 @@ export function App() {
 
   const reportException = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const denied = deny(exceptionDraft.action);
+    if (denied) {
+      setError(denied);
+      return;
+    }
     const identifier = exceptionDraft.linen_id.trim();
     if (!identifier) {
       setError("Select or enter the linen item involved in the exception.");
@@ -604,6 +695,11 @@ export function App() {
   };
 
   const resolveAlert = async (alertId: string) => {
+    const denied = deny(DEFAULT_SCAN_ACTION);
+    if (denied) {
+      setError(denied);
+      return;
+    }
     setError(null);
     setNotice(null);
     try {
@@ -617,6 +713,15 @@ export function App() {
 
   if (!session) {
     return <LoginScreen onAuthenticated={setSession} />;
+  }
+  if (!access.allowed) {
+    return (
+      <AccessLockedScreen
+        session={session}
+        reason={access.reason}
+        onSignOut={signOut}
+      />
+    );
   }
 
   const summary = useMemo(() => summarise(sessionRows), [sessionRows]);
@@ -821,8 +926,8 @@ export function App() {
                     value={scanDraft.action}
                     onChange={(event) => setScanDraft({ ...scanDraft, action: event.target.value })}
                   >
-                    {SCAN_ACTIONS.map((action) => (
-                      <option key={action} value={action}>{action.replace(/_/g, " ")}</option>
+                    {access.actions.map((action) => (
+                      <option key={action} value={action}>{labelForAction(action)}</option>
                     ))}
                   </select>
                 </label>
@@ -1164,10 +1269,11 @@ export function App() {
                     setExceptionDraft({ ...exceptionDraft, action: event.target.value })
                   }
                 >
-                  <option value="report_missing">report_missing</option>
-                  <option value="report_damaged">report_damaged</option>
-                  <option value="flag_overdue">flag_overdue</option>
-                  <option value="investigate">investigate</option>
+                  {EXCEPTION_ACTIONS.filter((action) => access.actions.includes(action)).map(
+                    (action) => (
+                      <option key={action} value={action}>{labelForAction(action)}</option>
+                    ),
+                  )}
                 </select>
               </label>
               <button type="submit" disabled={saving}>

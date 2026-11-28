@@ -2,11 +2,15 @@ import { NavLink, Outlet } from 'react-router-dom'
 import clsx from 'clsx'
 import { ThemeSwitcher } from '../ll-theme'
 import { useAuth } from '../auth/AuthContext'
+import { canUseAction } from '../auth/access'
 import { appConfig } from '../config/app'
 
 export function AppShell() {
-  const { user, signOut } = useAuth()
+  const { session, user, signOut } = useAuth()
   const scope = user?.clientName ?? user?.laundry
+  const visibleNav = appConfig.nav.filter((item) =>
+    canUseAction(session, item.access ?? 'view'),
+  )
 
   return (
     <div className="app-shell">
@@ -50,7 +54,7 @@ export function AppShell() {
 
         <nav className="app-nav" aria-label="Primary">
           <div className="app-nav__inner">
-            {appConfig.nav.map((item) => (
+            {visibleNav.map((item) => (
               <NavLink
                 key={item.path}
                 to={item.path}
