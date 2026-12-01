@@ -36,10 +36,12 @@ separate copies, not as the active source for deployed service changes.
 | worker-service | `/api/workers` | 9 | Worker registry and daily work logs. See `worker-service/src/worker_service/`. |
 | love-ai | `/api/ai` | 9 | AI insight endpoints. See `love-ai/src/`. |
 
-These are OpenAPI *path* counts, not counts of methods, role cases, or UI
-routes. The exact per-method registry and route-level authorization pass remain
-part of the audit work. Root Compose also builds the quotations UI; the Hotel
-and Shop portals are separate frontends and call the bill/user APIs.
+These are OpenAPI *path* counts, not counts of role cases or UI routes. The
+exact per-method paths and OpenAPI auth markers are listed in
+[`API_ROUTE_INDEX.md`](./API_ROUTE_INDEX.md). Route-level capability/role
+verification remains part of the audit work. Root Compose also builds the
+quotations UI; the Hotel and Shop portals are separate frontends and call the
+bill/user APIs.
 
 The service responsibilities and tenancy model are described in
 [`ARCHITECTURE_AND_USER_HIERARCHY.md`](./ARCHITECTURE_AND_USER_HIERARCHY.md).
@@ -73,8 +75,11 @@ see [`COVERAGE.md`](./COVERAGE.md).
 - Hotel and Shop roles are client-side roles scoped to their respective
   registered entity. The two sides are distinct.
 - A hotel client token is intentionally excluded from staff/resource routes.
-  The hotel portal's bill-service client routes derive scope through
-  `resolve_hotel_scope`; a client token must never gain laundry-wide access.
+  The intended portal scope is `resolve_hotel_scope`, but its current
+  bill-service dependency chain uses the staff-only `get_current_user`, which
+  rejects client tokens. Consequently the Hotel/Shop portal routes are not
+  verified as reachable with real client sessions; do not solve this by adding
+  staff `laundry_id` claims to client tokens.
 - The server is authoritative for tenant and entity ownership. UI route guards
   and client-side filtering are not security controls.
 

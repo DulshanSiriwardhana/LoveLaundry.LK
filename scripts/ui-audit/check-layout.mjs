@@ -49,7 +49,13 @@ for (const route of routes) {
       const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme.includes('dark') ? 'dark' : 'light', isMobile: touch, hasTouch: touch })
       const page = await context.newPage()
       const consoleErrors = []
-      page.on('console', m => { if (m.type() === 'error') consoleErrors.push(m.text()) })
+      page.on('console', m => {
+        if (m.type() !== 'error') return
+        const txt = m.text()
+        // ignore transient network/resource load noise (no backend, CDN, media); keep JS errors
+        if (/ERR_NETWORK_CHANGED|ERR_INTERNET_DISCONNECTED|ERR_CONNECTION_REFUSED|ERR_NAME_NOT_RESOLVED|Failed to load resource|net::ERR_/i.test(txt)) return
+        consoleErrors.push(txt)
+      })
       page.on('pageerror', e => consoleErrors.push(String(e)))
       // set theme before first paint
       await page.addInitScript(t => { try { localStorage.setItem('lovelaundry-theme', t); localStorage.setItem('theme-preset', t) } catch {} }, theme)
