@@ -65,7 +65,7 @@ or API integration.
 
 | Service | OpenAPI paths | HTTP operations | Route/role regression | Mutation audit coverage |
 |---|---:|---:|---|---|
-| `system-manegment/bill-service` | 224 | 253 | PENDING | PENDING |
+| `system-manegment/bill-service` | 228 | 257 | PENDING | PENDING |
 | `system-manegment/user-service` | 59 | 80 | PENDING | PENDING |
 | `system-manegment/laundry-management` | 82 | 126 | PENDING | PENDING |
 | `system-manegment/quotation-service` | 21 | 26 | PENDING | PENDING |
