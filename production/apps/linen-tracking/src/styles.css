@@ -365,3 +365,13 @@ th, td, .code-chip, .badge, .list__meta, .result, .stat-card__value {
     flex: 0 0 auto;
   }
 }
+
+/* ── Overflow root-cause guards ───────────────────────────────────────────
+   Flex/grid children may shrink below content size; long unbroken strings
+   wrap; replaced elements never exceed their container. No overflow masking. */
+body { overflow-wrap: break-word; word-wrap: break-word; }
+img, svg, video, canvas, iframe, table { max-width: 100%; }
+img, video { height: auto; }
+.app-shell, .app-main, .page, .panel, .stat-card, .route-card, .field,
+.page-header, .app-header__inner, .app-nav__inner, .app-footer,
+.stat-grid > *, .route-grid > *, .app-header__inner > *, .app-nav__inner > * { min-width: 0; }
