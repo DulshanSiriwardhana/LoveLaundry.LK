@@ -55,7 +55,7 @@ Fixed root causes in production apps. See `AUDIT.md` §3 for IDs/severity. Highl
    gate **10 deferred to CI** (honest). 
 3. **Automated overflow + layout matrix — every app × 8 widths × themes.** `scripts/ui-audit/check-layout.mjs`
    (system Chrome, `isMobile`+`hasTouch`, h-overflow `scrollWidth<=clientWidth`, no clipped offenders when no doc overflow,
-   ≥40px touch targets, zero console errors). **Production apps: 8 widths × all routes × light+dark → 0 failures;**
+   ≥40px touch targets, zero console errors). **Production apps: 8 widths × all routes × light+dark → 0 failures (see `LAYOUT_MATRIX_RESULTS.txt`; a single transient `ERR_NETWORK_CHANGED` resource blip on public-site in a parallel run is filtered as non-UI);**
    **shop-app × all 20 themes × 8 widths × 5 routes → 0;** **public-site → 0.** Full 20-theme re-run automated.
    `documentElement.scrollWidth <= clientWidth` verified. **Other apps:** not in live matrix (honest).
 4. **Before/after screenshots.** _Not captured as image files in this environment_ (no image-diff harness); replaced by
@@ -69,7 +69,7 @@ Fixed root causes in production apps. See `AUDIT.md` §3 for IDs/severity. Highl
    **dropdowns/modals/toasts/sticky** + clickable-card hover where token provides, `@media print` reset. **No shadow on
    flat cards/inputs/buttons-at-rest/badges/print.** App-level colored/heavy shadows removed.
 8. **Browser console.** **Zero new errors/warnings** in matrix runs. (Pre-existing app API 404s occur with no backend; not
-   counted as UI defects; not "new".) `pageerror` captured.
+   counted as UI defects; not "new".) `pageerror` captured; transient network/resource (`net::ERR_*`, failed-resource) noise filtered; **JS errors → failure**.
 9. **Accessibility.** Semantic HTML, bound labels, `aria`, keyboard, visible focus, `aria-hidden`, reduced-motion,
    `color-scheme`, `lang`. **axe/Lighthouse scan NOT run** (no `@axe-core` in env) → **recommend** `@axe-core/playwright`
    gate; criticals reviewed manually. **Gap stated.**

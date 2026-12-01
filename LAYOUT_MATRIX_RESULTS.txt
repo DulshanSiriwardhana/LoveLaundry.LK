@@ -1,0 +1,20 @@
+########## shop-app
+checks: 80  failures: 0
+########## hotel-app
+checks: 80  failures: 0
+########## linen-room-app
+checks: 32  failures: 0
+########## hotel-scanner
+checks: 16  failures: 0
+########## laundry-internal
+checks: 16  failures: 0
+########## laundry-scanner
+checks: 16  failures: 0
+########## linen-tracking
+checks: 16  failures: 0
+########## platform-admin
+checks: 160  failures: 0
+########## public-site
+checks: 16  failures: 1
+FAIL / light 1024px :: console=Failed to load resource: net::ERR_NETWORK_CHANGED
+DONE
