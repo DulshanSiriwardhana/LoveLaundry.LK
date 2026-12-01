@@ -180,7 +180,7 @@ h1, h2, h3, p { margin-top: 0; }
 }
 
 /* ── Mobile hardening: safe areas, touch targets, overflow, readable IDs ── */
-html, body { overflow-x: hidden; }
+html, body { }
 #root { overflow-x: clip; width: 100%; }
 .app-header__inner {
   padding-top: calc(.9rem + env(safe-area-inset-top, 0px));

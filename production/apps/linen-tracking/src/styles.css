@@ -283,7 +283,6 @@ tbody tr:last-child td { border-bottom: 0; }
 
 /* ── Mobile hardening: safe areas, touch targets, overflow, readable IDs ── */
 html, body {
-  overflow-x: hidden;
 }
 #root {
   overflow-x: clip;
