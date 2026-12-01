@@ -171,6 +171,26 @@
   --red-700: color-mix(in srgb, var(--ll-red) 72%, var(--ll-black));
   --body-font-size: 14px;
   --body-font-zoom: 1;
+    /* canonical token contract + per-theme on-* (added by ui-audit) */
+    --on-success: #FFFFFF;
+    --on-danger: #FFFFFF;
+    --on-warning: #FFFFFF;
+    --on-info: #FFFFFF;
+    --on-surface: var(--text-primary);
+    --on-surface-muted: var(--text-secondary);
+    --surface-muted: var(--surface-2);
+    --primary: var(--brand);
+    --on-primary: var(--on-brand);
+    --secondary: var(--brand-soft);
+    --on-secondary: var(--brand-text);
+    --success-subtle: var(--success-soft);
+    --danger-subtle: var(--danger-soft);
+    --warning-subtle: var(--warning-soft);
+    --info-subtle: var(--info-soft);
+    --on-success-subtle: var(--success-text);
+    --on-danger-subtle: var(--danger-text);
+    --on-warning-subtle: var(--warning-text);
+    --on-info-subtle: var(--info-text);
 }
 
 /* ── Dark mode — designed independently, not inverted ───────────────────── */
@@ -267,6 +287,26 @@
   --red-500: var(--danger);
   --red-600: var(--danger);
   --red-700: var(--danger-text);
+    /* canonical token contract + per-theme on-* (added by ui-audit) */
+    --on-success: #FFFFFF;
+    --on-danger: #FFFFFF;
+    --on-warning: #FFFFFF;
+    --on-info: #FFFFFF;
+    --on-surface: var(--text-primary);
+    --on-surface-muted: var(--text-secondary);
+    --surface-muted: var(--surface-2);
+    --primary: var(--brand);
+    --on-primary: var(--on-brand);
+    --secondary: var(--brand-soft);
+    --on-secondary: var(--brand-text);
+    --success-subtle: var(--success-soft);
+    --danger-subtle: var(--danger-soft);
+    --warning-subtle: var(--warning-soft);
+    --info-subtle: var(--info-soft);
+    --on-success-subtle: var(--success-text);
+    --on-danger-subtle: var(--danger-text);
+    --on-warning-subtle: var(--warning-text);
+    --on-info-subtle: var(--info-text);
 }
 
 /* ── Tailwind default utility variables: collapse to the five colours ──── */
@@ -378,13 +418,7 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   background: var(--surface);
   border: 1px solid var(--border);
 }
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .ll-glass {
-    background: color-mix(in srgb, var(--surface) 82%, transparent);
-    -webkit-backdrop-filter: blur(14px) saturate(1.1);
-    backdrop-filter: blur(14px) saturate(1.1);
-  }
-}
+
 
 /* ── Purposeful gradient: approved colours only ────────────────────────── */
 .ll-gradient-brand {
