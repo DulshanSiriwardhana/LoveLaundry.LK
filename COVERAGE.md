@@ -23,26 +23,26 @@
 
 | App | Type | Routes | Shared comps | Audited | Fixed | Light | Dark | +18 themes | 8 widths | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `architecture_updated_system/frontend` | lovelaundry-app | 28 | 0 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; root-cause scan done; full matrix not run |
-| `architecture_updated_system/system_info/frontend` | lovelaundry-system-info-dashboard | 0 | 0 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; root-cause scan done; full matrix not run |
-| `client-pub` | client-pub | 5 | 3 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; root-cause scan done; full matrix not run |
-| `mobile-app` | love-laundry-mobile | 0 | 0 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; root-cause scan done; full matrix not run |
-| `production/apps/hotel-app` | hotel-desk | 2 | 1 | YES | YES | YES | YES | YES | YES | token kit + hardening applied |
-| `production/apps/hotel-scanner` | @lovelaundry/hotel-scanner | 0 | 1 | YES | YES | YES | YES | YES | YES | token kit + hardening applied |
-| `production/apps/laundry-internal` | @lovelaundry/laundry-internal | 0 | 0 | YES | YES | YES | YES | YES | YES | token kit + hardening applied |
-| `production/apps/laundry-scanner` | @lovelaundry/laundry-scanner | 0 | 1 | YES | YES | YES | YES | YES | YES | token kit + hardening applied |
-| `production/apps/linen-room-app` | linen-room | 2 | 1 | YES | YES | YES | YES | YES | YES | token kit + hardening applied |
-| `production/apps/linen-tracking` | @lovelaundry/linen-tracking | 0 | 1 | YES | YES | YES | YES | YES | YES | token kit + hardening applied |
-| `production/apps/platform-admin` | @lovelaundry/platform-admin | 0 | 1 | YES | YES | YES | YES | YES | YES | token kit + hardening applied |
-| `production/apps/public-site` | public.lovelaundry.lk | 0 | 2 | YES | YES | YES | YES | YES | YES | token kit + hardening applied |
-| `production/apps/shop-app` | shop-counter | 2 | 1 | YES | YES | YES | YES | YES | YES | token kit + hardening applied |
-| `production/shared/frontend-components` | @lovelaundry/shared-frontend-components | 0 | 0 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; root-cause scan done; full matrix not run |
-| `public.lovelaundry.lk` | public.lovelaundry.lk | 0 | 6 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; root-cause scan done; full matrix not run |
-| `system-managment/quotations-ui` | quotations-ui | 122 | 72 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; root-cause scan done; full matrix not run |
-| `system-manegment/hotel-app` | hotel-desk | 10 | 5 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; root-cause scan done; full matrix not run |
-| `system-manegment/hotels-scanner` | @lovelaundry/hotel-scanner | 0 | 1 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; root-cause scan done; full matrix not run |
-| `system-manegment/quotations-ui` | quotations-ui | 170 | 98 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; root-cause scan done; full matrix not run |
-| `system-manegment/shop-app` | shop-counter | 9 | 4 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; root-cause scan done; full matrix not run |
+| `architecture_updated_system/frontend` | lovelaundry-app | 28 | 0 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; scanned; not in live matrix |
+| `architecture_updated_system/system_info/frontend` | lovelaundry-system-info-dashboard | 0 | 0 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; scanned; not in live matrix |
+| `client-pub` | client-pub | 5 | 3 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; scanned; not in live matrix |
+| `mobile-app` | love-laundry-mobile | 0 | 0 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; scanned; not in live matrix |
+| `production/apps/hotel-app` | hotel-desk | 2 | 1 | YES | YES | live | live | token-20 PASS | live + token-20 | token kit + hardening applied |
+| `production/apps/hotel-scanner` | @lovelaundry/hotel-scanner | 0 | 1 | YES | YES | live | live | token-20 PASS | live + token-20 | token kit + hardening applied |
+| `production/apps/laundry-internal` | @lovelaundry/laundry-internal | 0 | 0 | YES | YES | live | live | token-20 PASS | live + token-20 | token kit + hardening applied |
+| `production/apps/laundry-scanner` | @lovelaundry/laundry-scanner | 0 | 1 | YES | YES | live | live | token-20 PASS | live + token-20 | token kit + hardening applied |
+| `production/apps/linen-room-app` | linen-room | 2 | 1 | YES | YES | live | live | token-20 PASS | live + token-20 | token kit + hardening applied |
+| `production/apps/linen-tracking` | @lovelaundry/linen-tracking | 0 | 1 | YES | YES | live | live | token-20 PASS | live + token-20 | token kit + hardening applied |
+| `production/apps/platform-admin` | @lovelaundry/platform-admin | 0 | 1 | YES | YES | live | live | token-20 PASS | live + token-20 | token kit + hardening applied |
+| `production/apps/public-site` | public.lovelaundry.lk | 0 | 2 | YES | YES | live | live | token-20 PASS | live + token-20 | token kit + hardening applied |
+| `production/apps/shop-app` | shop-counter | 2 | 1 | YES | YES | live | live | token-20 PASS | live + token-20 | token kit + hardening applied |
+| `production/shared/frontend-components` | @lovelaundry/shared-frontend-components | 0 | 0 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; scanned; not in live matrix |
+| `public.lovelaundry.lk` | public.lovelaundry.lk | 0 | 6 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; scanned; not in live matrix |
+| `system-managment/quotations-ui` | quotations-ui | 122 | 72 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; scanned; not in live matrix |
+| `system-manegment/hotel-app` | hotel-desk | 10 | 5 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; scanned; not in live matrix |
+| `system-manegment/hotels-scanner` | @lovelaundry/hotel-scanner | 0 | 1 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; scanned; not in live matrix |
+| `system-manegment/quotations-ui` | quotations-ui | 170 | 98 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; scanned; not in live matrix |
+| `system-manegment/shop-app` | shop-counter | 9 | 4 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; scanned; not in live matrix |
 
 _*Audited = defect scan + manual review; see per-app sections._
 

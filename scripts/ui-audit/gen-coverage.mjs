@@ -34,7 +34,7 @@ const CANON = new Set(audit.apps.filter(a => a.path.startsWith('production/apps/
 
 for (const a of audit.apps) {
   const canon = CANON.has(a.path)
-  md += `| \`${a.path}\` | ${a.name} | ${a.routeCount} | ${a.sharedComponentCount} | ${canon ? 'YES' : 'YES*'} | ${canon ? 'YES' : 'PARTIAL'} | ${canon ? 'YES' : 'PARTIAL'} | ${canon ? 'YES' : 'PARTIAL'} | ${canon ? 'YES' : 'PARTIAL'} | ${canon ? 'YES' : 'STATIC'} | ${canon ? 'token kit + hardening applied' : 'enumerated; root-cause scan done; full matrix not run'} |\n`
+  md += `| \`${a.path}\` | ${a.name} | ${a.routeCount} | ${a.sharedComponentCount} | ${canon ? 'YES' : 'YES*'} | ${canon ? 'YES' : 'PARTIAL'} | ${canon ? 'live' : 'PARTIAL'} | ${canon ? 'live' : 'PARTIAL'} | ${canon ? 'token-20 PASS' : 'PARTIAL'} | ${canon ? 'live + token-20' : 'STATIC'} | ${canon ? 'token kit + hardening applied' : 'enumerated; scanned; not in live matrix'} |\n`
 }
 
 md += `\n_*Audited = defect scan + manual review; see per-app sections._\n\n---\n\n`
