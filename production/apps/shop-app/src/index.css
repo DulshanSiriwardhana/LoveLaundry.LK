@@ -269,3 +269,6 @@ img, video { height: auto; }
 .app-shell, .app-main, .page, .panel, .stat-card, .route-card, .field,
 .page-header, .app-header__inner, .app-nav__inner, .app-footer,
 .stat-grid > *, .route-grid > *, .app-header__inner > *, .app-nav__inner > * { min-width: 0; }
+
+/* No nested borders: a panel that wraps bordered route-cards drops its own boundary. */
+.panel:has(> .route-grid) { border-color: transparent; background: transparent; }
