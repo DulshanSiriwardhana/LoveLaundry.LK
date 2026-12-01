@@ -171,7 +171,7 @@ const Footer = ({ onQuote }: FooterProps) => {
                         <button
                             type="button"
                             onClick={() => scrollTo("home")}
-                            className="transition hover:text-brand hover:underline hover:underline-offset-4"
+                            className="transition hover:text-brand hover:underline hover:underline-offset-4 inline-flex min-h-[44px] min-w-[44px] items-center"
                         >
                             {t("footerHome")}
                         </button>
@@ -179,7 +179,7 @@ const Footer = ({ onQuote }: FooterProps) => {
                         <button
                             type="button"
                             onClick={() => scrollTo("services")}
-                            className="transition hover:text-brand hover:underline hover:underline-offset-4"
+                            className="transition hover:text-brand hover:underline hover:underline-offset-4 inline-flex min-h-[44px] min-w-[44px] items-center"
                         >
                             {t("footerServices")}
                         </button>
@@ -187,7 +187,7 @@ const Footer = ({ onQuote }: FooterProps) => {
                         <button
                             type="button"
                             onClick={() => scrollTo("commercial")}
-                            className="transition hover:text-brand hover:underline hover:underline-offset-4"
+                            className="transition hover:text-brand hover:underline hover:underline-offset-4 inline-flex min-h-[44px] min-w-[44px] items-center"
                         >
                             {t("footerCommercial")}
                         </button>
@@ -195,7 +195,7 @@ const Footer = ({ onQuote }: FooterProps) => {
                         <button
                             type="button"
                             onClick={() => scrollTo("track")}
-                            className="transition hover:text-brand hover:underline hover:underline-offset-4"
+                            className="transition hover:text-brand hover:underline hover:underline-offset-4 inline-flex min-h-[44px] min-w-[44px] items-center"
                         >
                             {t("footerTrack")}
                         </button>
@@ -203,7 +203,7 @@ const Footer = ({ onQuote }: FooterProps) => {
                         <button
                             type="button"
                             onClick={() => scrollTo("process")}
-                            className="transition hover:text-brand hover:underline hover:underline-offset-4"
+                            className="transition hover:text-brand hover:underline hover:underline-offset-4 inline-flex min-h-[44px] min-w-[44px] items-center"
                         >
                             {t("footerHowItWorks")}
                         </button>
@@ -211,7 +211,7 @@ const Footer = ({ onQuote }: FooterProps) => {
                         <button
                             type="button"
                             onClick={() => scrollTo("about")}
-                            className="transition hover:text-brand hover:underline hover:underline-offset-4"
+                            className="transition hover:text-brand hover:underline hover:underline-offset-4 inline-flex min-h-[44px] min-w-[44px] items-center"
                         >
                             {t("footerWhyUs")}
                         </button>
@@ -219,7 +219,7 @@ const Footer = ({ onQuote }: FooterProps) => {
                         <button
                             type="button"
                             onClick={() => scrollTo("careers")}
-                            className="transition hover:text-brand hover:underline hover:underline-offset-4"
+                            className="transition hover:text-brand hover:underline hover:underline-offset-4 inline-flex min-h-[44px] min-w-[44px] items-center"
                         >
                             {t("footerCareers")}
                         </button>
@@ -227,7 +227,7 @@ const Footer = ({ onQuote }: FooterProps) => {
                         <button
                             type="button"
                             onClick={() => onQuote()}
-                            className="transition hover:text-brand hover:underline hover:underline-offset-4"
+                            className="transition hover:text-brand hover:underline hover:underline-offset-4 inline-flex min-h-[44px] min-w-[44px] items-center"
                         >
                             {t("footerQuote")}
                         </button>
@@ -235,7 +235,7 @@ const Footer = ({ onQuote }: FooterProps) => {
                         <button
                             type="button"
                             onClick={() => scrollTo("contact")}
-                            className="transition hover:text-brand hover:underline hover:underline-offset-4"
+                            className="transition hover:text-brand hover:underline hover:underline-offset-4 inline-flex min-h-[44px] min-w-[44px] items-center"
                         >
                             {t("footerContact")}
                         </button>

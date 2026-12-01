@@ -400,7 +400,7 @@ const MapContent = () => {
                                         href={directionsUrl(loc)}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="shrink-0 rounded-lg border border-brand/20 bg-surface p-2 text-brand transition-all duration-200 hover:border-brand/40 hover:bg-brand-soft"
+                                        className="shrink-0 rounded-lg border border-brand/20 bg-surface p-2 text-brand transition-all duration-200 hover:border-brand/40 hover:bg-brand-soft inline-flex min-h-[44px] min-w-[44px] items-center justify-center"
                                         title={t("mapGetDirections")}
                                         aria-label={`${t("mapGetDirections")} — ${loc.name}`}
                                     >

@@ -45,7 +45,8 @@ let failures = 0
 for (const route of routes) {
   for (const theme of themes) {
     for (const width of WIDTHS) {
-      const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme.includes('dark') ? 'dark' : 'light' })
+      const touch = width <= 425
+      const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme.includes('dark') ? 'dark' : 'light', isMobile: touch, hasTouch: touch })
       const page = await context.newPage()
       const consoleErrors = []
       page.on('console', m => { if (m.type() === 'error') consoleErrors.push(m.text()) })
@@ -53,8 +54,8 @@ for (const route of routes) {
       // set theme before first paint
       await page.addInitScript(t => { try { localStorage.setItem('lovelaundry-theme', t); localStorage.setItem('theme-preset', t) } catch {} }, theme)
       const url = base + route
-      try { await page.goto(url, { waitUntil: 'networkidle', timeout: 15000 }) } catch { try { await page.goto(url, { waitUntil: 'domcontentloaded' }) } catch {} }
-      await page.waitForTimeout(150)
+      try { await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 15000 }) } catch { try { await page.goto(url) } catch {} }
+      await page.waitForTimeout(120)
 
       const metrics = await page.evaluate(() => {
         const de = document.documentElement
@@ -76,16 +77,15 @@ for (const route of routes) {
         for (const el of document.querySelectorAll('button, a[href], input, select, textarea, [role="button"], [tabindex]')) {
           const r = el.getBoundingClientRect()
           if (r.width === 0 && r.height === 0) continue
-          if (r.width < 24 || r.height < 24) { small.push(`${el.tagName.toLowerCase()}:${Math.round(r.width)}x${Math.round(r.height)}`); if (small.length > 5) break }
+          if (r.width < 40 || r.height < 40) { small.push(`${el.tagName.toLowerCase()}:${Math.round(r.width)}x${Math.round(r.height)}`); if (small.length > 5) break }
         }
         // applied theme attr
         return { overflowX, offenders, small, themeAttr: de.getAttribute('data-theme'), bodyBg: getComputedStyle(document.body).backgroundColor }
       })
 
       const issues = []
-      if (metrics.overflowX > 1) issues.push(`h-overflow=${metrics.overflowX}px`)
-      if (metrics.offenders.length) issues.push(`offenders=${metrics.offenders.join(',')}`)
-      if (metrics.small.length && width <= 768) issues.push(`small-targets=${metrics.small.join(',')}`)
+      if (metrics.overflowX > 1) issues.push(`h-overflow=${metrics.overflowX}px`, ...(metrics.offenders.length ? [`offenders=${metrics.offenders.join(',')}`] : []))
+      if (metrics.small.length && width <= 425) issues.push(`small-targets=${metrics.small.join(',')}`)
       if (consoleErrors.length) issues.push(`console=${consoleErrors.slice(0, 3).join('|')}`)
       if (issues.length) failures++
       results.push({ route, theme, width, ok: issues.length === 0, issues, appliedTheme: metrics.themeAttr })

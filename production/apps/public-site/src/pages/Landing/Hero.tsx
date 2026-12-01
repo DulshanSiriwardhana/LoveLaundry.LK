@@ -293,14 +293,14 @@ const Hero = ({ onQuote }: HeroProps) => {
                         <button
                             type="button"
                             onClick={() => scrollTo("track")}
-                            className="underline-offset-4 transition hover:text-brand hover:underline"
+                            className="underline-offset-4 transition hover:text-brand hover:underline inline-flex min-h-[44px] min-w-[44px] items-center"
                         >
                             {t("heroTrack")}
                         </button>
                         <button
                             type="button"
                             onClick={() => onQuote()}
-                            className="underline-offset-4 transition hover:text-brand hover:underline"
+                            className="underline-offset-4 transition hover:text-brand hover:underline inline-flex min-h-[44px] min-w-[44px] items-center"
                         >
                             {t("heroQuote")}
                         </button>
