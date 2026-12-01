@@ -818,6 +818,26 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     --shadow-md: 0 4px 10px -2px var(--shadow-color);
     --shadow-lg: 0 14px 28px -8px var(--shadow-color);
     --shadow-pop: 0 10px 32px -8px var(--shadow-color);
+    /* canonical token contract + per-theme on-* (added by ui-audit) */
+    --on-success: #FFFFFF;
+    --on-danger: #FFFFFF;
+    --on-warning: #FFFFFF;
+    --on-info: #FFFFFF;
+    --on-surface: var(--text-primary);
+    --on-surface-muted: var(--text-secondary);
+    --surface-muted: var(--surface-2);
+    --primary: var(--brand);
+    --on-primary: var(--on-brand);
+    --secondary: var(--brand-soft);
+    --on-secondary: var(--brand-text);
+    --success-subtle: var(--success-soft);
+    --danger-subtle: var(--danger-soft);
+    --warning-subtle: var(--warning-soft);
+    --info-subtle: var(--info-soft);
+    --on-success-subtle: var(--success-text);
+    --on-danger-subtle: var(--danger-text);
+    --on-warning-subtle: var(--warning-text);
+    --on-info-subtle: var(--info-text);
   }
   /* html:root beats legacy :root.dark / html.dark / html[data-theme] rules. */
   html:root[data-theme='dark'] {
@@ -976,6 +996,26 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     --shadow-md: 0 4px 10px -2px var(--shadow-color);
     --shadow-lg: 0 14px 28px -8px var(--shadow-color);
     --shadow-pop: 0 10px 32px -8px var(--shadow-color);
+    /* canonical token contract + per-theme on-* (added by ui-audit) */
+    --on-success: #0B0B0C;
+    --on-danger: #0B0B0C;
+    --on-warning: #0B0B0C;
+    --on-info: #0B0B0C;
+    --on-surface: var(--text-primary);
+    --on-surface-muted: var(--text-secondary);
+    --surface-muted: var(--surface-2);
+    --primary: var(--brand);
+    --on-primary: var(--on-brand);
+    --secondary: var(--brand-soft);
+    --on-secondary: var(--brand-text);
+    --success-subtle: var(--success-soft);
+    --danger-subtle: var(--danger-soft);
+    --warning-subtle: var(--warning-soft);
+    --info-subtle: var(--info-soft);
+    --on-success-subtle: var(--success-text);
+    --on-danger-subtle: var(--danger-text);
+    --on-warning-subtle: var(--warning-text);
+    --on-info-subtle: var(--info-text);
   }
   /* html:root beats legacy :root.dark / html.dark / html[data-theme] rules. */
   html:root[data-theme='light-crimson'] {
@@ -1134,6 +1174,26 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     --shadow-md: 0 4px 10px -2px var(--shadow-color);
     --shadow-lg: 0 14px 28px -8px var(--shadow-color);
     --shadow-pop: 0 10px 32px -8px var(--shadow-color);
+    /* canonical token contract + per-theme on-* (added by ui-audit) */
+    --on-success: #FFFFFF;
+    --on-danger: #FFFFFF;
+    --on-warning: #FFFFFF;
+    --on-info: #FFFFFF;
+    --on-surface: var(--text-primary);
+    --on-surface-muted: var(--text-secondary);
+    --surface-muted: var(--surface-2);
+    --primary: var(--brand);
+    --on-primary: var(--on-brand);
+    --secondary: var(--brand-soft);
+    --on-secondary: var(--brand-text);
+    --success-subtle: var(--success-soft);
+    --danger-subtle: var(--danger-soft);
+    --warning-subtle: var(--warning-soft);
+    --info-subtle: var(--info-soft);
+    --on-success-subtle: var(--success-text);
+    --on-danger-subtle: var(--danger-text);
+    --on-warning-subtle: var(--warning-text);
+    --on-info-subtle: var(--info-text);
   }
   /* html:root beats legacy :root.dark / html.dark / html[data-theme] rules. */
   html:root[data-theme='dark-crimson'] {
@@ -1292,6 +1352,26 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     --shadow-md: 0 4px 10px -2px var(--shadow-color);
     --shadow-lg: 0 14px 28px -8px var(--shadow-color);
     --shadow-pop: 0 10px 32px -8px var(--shadow-color);
+    /* canonical token contract + per-theme on-* (added by ui-audit) */
+    --on-success: #0B0B0C;
+    --on-danger: #0B0B0C;
+    --on-warning: #0B0B0C;
+    --on-info: #0B0B0C;
+    --on-surface: var(--text-primary);
+    --on-surface-muted: var(--text-secondary);
+    --surface-muted: var(--surface-2);
+    --primary: var(--brand);
+    --on-primary: var(--on-brand);
+    --secondary: var(--brand-soft);
+    --on-secondary: var(--brand-text);
+    --success-subtle: var(--success-soft);
+    --danger-subtle: var(--danger-soft);
+    --warning-subtle: var(--warning-soft);
+    --info-subtle: var(--info-soft);
+    --on-success-subtle: var(--success-text);
+    --on-danger-subtle: var(--danger-text);
+    --on-warning-subtle: var(--warning-text);
+    --on-info-subtle: var(--info-text);
   }
   /* html:root beats legacy :root.dark / html.dark / html[data-theme] rules. */
   html:root[data-theme='light-ember'] {
@@ -1450,6 +1530,26 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     --shadow-md: 0 4px 10px -2px var(--shadow-color);
     --shadow-lg: 0 14px 28px -8px var(--shadow-color);
     --shadow-pop: 0 10px 32px -8px var(--shadow-color);
+    /* canonical token contract + per-theme on-* (added by ui-audit) */
+    --on-success: #FFFFFF;
+    --on-danger: #FFFFFF;
+    --on-warning: #FFFFFF;
+    --on-info: #FFFFFF;
+    --on-surface: var(--text-primary);
+    --on-surface-muted: var(--text-secondary);
+    --surface-muted: var(--surface-2);
+    --primary: var(--brand);
+    --on-primary: var(--on-brand);
+    --secondary: var(--brand-soft);
+    --on-secondary: var(--brand-text);
+    --success-subtle: var(--success-soft);
+    --danger-subtle: var(--danger-soft);
+    --warning-subtle: var(--warning-soft);
+    --info-subtle: var(--info-soft);
+    --on-success-subtle: var(--success-text);
+    --on-danger-subtle: var(--danger-text);
+    --on-warning-subtle: var(--warning-text);
+    --on-info-subtle: var(--info-text);
   }
   /* html:root beats legacy :root.dark / html.dark / html[data-theme] rules. */
   html:root[data-theme='dark-ember'] {
@@ -1608,6 +1708,26 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     --shadow-md: 0 4px 10px -2px var(--shadow-color);
     --shadow-lg: 0 14px 28px -8px var(--shadow-color);
     --shadow-pop: 0 10px 32px -8px var(--shadow-color);
+    /* canonical token contract + per-theme on-* (added by ui-audit) */
+    --on-success: #0B0B0C;
+    --on-danger: #0B0B0C;
+    --on-warning: #0B0B0C;
+    --on-info: #0B0B0C;
+    --on-surface: var(--text-primary);
+    --on-surface-muted: var(--text-secondary);
+    --surface-muted: var(--surface-2);
+    --primary: var(--brand);
+    --on-primary: var(--on-brand);
+    --secondary: var(--brand-soft);
+    --on-secondary: var(--brand-text);
+    --success-subtle: var(--success-soft);
+    --danger-subtle: var(--danger-soft);
+    --warning-subtle: var(--warning-soft);
+    --info-subtle: var(--info-soft);
+    --on-success-subtle: var(--success-text);
+    --on-danger-subtle: var(--danger-text);
+    --on-warning-subtle: var(--warning-text);
+    --on-info-subtle: var(--info-text);
   }
   /* html:root beats legacy :root.dark / html.dark / html[data-theme] rules. */
   html:root[data-theme='light-amber'] {
@@ -1766,6 +1886,26 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     --shadow-md: 0 4px 10px -2px var(--shadow-color);
     --shadow-lg: 0 14px 28px -8px var(--shadow-color);
     --shadow-pop: 0 10px 32px -8px var(--shadow-color);
+    /* canonical token contract + per-theme on-* (added by ui-audit) */
+    --on-success: #FFFFFF;
+    --on-danger: #FFFFFF;
+    --on-warning: #FFFFFF;
+    --on-info: #FFFFFF;
+    --on-surface: var(--text-primary);
+    --on-surface-muted: var(--text-secondary);
+    --surface-muted: var(--surface-2);
+    --primary: var(--brand);
+    --on-primary: var(--on-brand);
+    --secondary: var(--brand-soft);
+    --on-secondary: var(--brand-text);
+    --success-subtle: var(--success-soft);
+    --danger-subtle: var(--danger-soft);
+    --warning-subtle: var(--warning-soft);
+    --info-subtle: var(--info-soft);
+    --on-success-subtle: var(--success-text);
+    --on-danger-subtle: var(--danger-text);
+    --on-warning-subtle: var(--warning-text);
+    --on-info-subtle: var(--info-text);
   }
   /* html:root beats legacy :root.dark / html.dark / html[data-theme] rules. */
   html:root[data-theme='dark-amber'] {
@@ -1924,6 +2064,26 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     --shadow-md: 0 4px 10px -2px var(--shadow-color);
     --shadow-lg: 0 14px 28px -8px var(--shadow-color);
     --shadow-pop: 0 10px 32px -8px var(--shadow-color);
+    /* canonical token contract + per-theme on-* (added by ui-audit) */
+    --on-success: #0B0B0C;
+    --on-danger: #0B0B0C;
+    --on-warning: #0B0B0C;
+    --on-info: #0B0B0C;
+    --on-surface: var(--text-primary);
+    --on-surface-muted: var(--text-secondary);
+    --surface-muted: var(--surface-2);
+    --primary: var(--brand);
+    --on-primary: var(--on-brand);
+    --secondary: var(--brand-soft);
+    --on-secondary: var(--brand-text);
+    --success-subtle: var(--success-soft);
+    --danger-subtle: var(--danger-soft);
+    --warning-subtle: var(--warning-soft);
+    --info-subtle: var(--info-soft);
+    --on-success-subtle: var(--success-text);
+    --on-danger-subtle: var(--danger-text);
+    --on-warning-subtle: var(--warning-text);
+    --on-info-subtle: var(--info-text);
   }
   /* html:root beats legacy :root.dark / html.dark / html[data-theme] rules. */
   html:root[data-theme='light-gold'] {
@@ -2082,6 +2242,26 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     --shadow-md: 0 4px 10px -2px var(--shadow-color);
     --shadow-lg: 0 14px 28px -8px var(--shadow-color);
     --shadow-pop: 0 10px 32px -8px var(--shadow-color);
+    /* canonical token contract + per-theme on-* (added by ui-audit) */
+    --on-success: #FFFFFF;
+    --on-danger: #FFFFFF;
+    --on-warning: #FFFFFF;
+    --on-info: #FFFFFF;
+    --on-surface: var(--text-primary);
+    --on-surface-muted: var(--text-secondary);
+    --surface-muted: var(--surface-2);
+    --primary: var(--brand);
+    --on-primary: var(--on-brand);
+    --secondary: var(--brand-soft);
+    --on-secondary: var(--brand-text);
+    --success-subtle: var(--success-soft);
+    --danger-subtle: var(--danger-soft);
+    --warning-subtle: var(--warning-soft);
+    --info-subtle: var(--info-soft);
+    --on-success-subtle: var(--success-text);
+    --on-danger-subtle: var(--danger-text);
+    --on-warning-subtle: var(--warning-text);
+    --on-info-subtle: var(--info-text);
   }
   /* html:root beats legacy :root.dark / html.dark / html[data-theme] rules. */
   html:root[data-theme='dark-gold'] {
@@ -2240,6 +2420,26 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     --shadow-md: 0 4px 10px -2px var(--shadow-color);
     --shadow-lg: 0 14px 28px -8px var(--shadow-color);
     --shadow-pop: 0 10px 32px -8px var(--shadow-color);
+    /* canonical token contract + per-theme on-* (added by ui-audit) */
+    --on-success: #0B0B0C;
+    --on-danger: #0B0B0C;
+    --on-warning: #0B0B0C;
+    --on-info: #0B0B0C;
+    --on-surface: var(--text-primary);
+    --on-surface-muted: var(--text-secondary);
+    --surface-muted: var(--surface-2);
+    --primary: var(--brand);
+    --on-primary: var(--on-brand);
+    --secondary: var(--brand-soft);
+    --on-secondary: var(--brand-text);
+    --success-subtle: var(--success-soft);
+    --danger-subtle: var(--danger-soft);
+    --warning-subtle: var(--warning-soft);
+    --info-subtle: var(--info-soft);
+    --on-success-subtle: var(--success-text);
+    --on-danger-subtle: var(--danger-text);
+    --on-warning-subtle: var(--warning-text);
+    --on-info-subtle: var(--info-text);
   }
   /* html:root beats legacy :root.dark / html.dark / html[data-theme] rules. */
   html:root[data-theme='light-lime'] {
@@ -2398,6 +2598,26 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     --shadow-md: 0 4px 10px -2px var(--shadow-color);
     --shadow-lg: 0 14px 28px -8px var(--shadow-color);
     --shadow-pop: 0 10px 32px -8px var(--shadow-color);
+    /* canonical token contract + per-theme on-* (added by ui-audit) */
+    --on-success: #FFFFFF;
+    --on-danger: #FFFFFF;
+    --on-warning: #FFFFFF;
+    --on-info: #FFFFFF;
+    --on-surface: var(--text-primary);
+    --on-surface-muted: var(--text-secondary);
+    --surface-muted: var(--surface-2);
+    --primary: var(--brand);
+    --on-primary: var(--on-brand);
+    --secondary: var(--brand-soft);
+    --on-secondary: var(--brand-text);
+    --success-subtle: var(--success-soft);
+    --danger-subtle: var(--danger-soft);
+    --warning-subtle: var(--warning-soft);
+    --info-subtle: var(--info-soft);
+    --on-success-subtle: var(--success-text);
+    --on-danger-subtle: var(--danger-text);
+    --on-warning-subtle: var(--warning-text);
+    --on-info-subtle: var(--info-text);
   }
   /* html:root beats legacy :root.dark / html.dark / html[data-theme] rules. */
   html:root[data-theme='dark-lime'] {
@@ -2556,6 +2776,26 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     --shadow-md: 0 4px 10px -2px var(--shadow-color);
     --shadow-lg: 0 14px 28px -8px var(--shadow-color);
     --shadow-pop: 0 10px 32px -8px var(--shadow-color);
+    /* canonical token contract + per-theme on-* (added by ui-audit) */
+    --on-success: #0B0B0C;
+    --on-danger: #0B0B0C;
+    --on-warning: #0B0B0C;
+    --on-info: #0B0B0C;
+    --on-surface: var(--text-primary);
+    --on-surface-muted: var(--text-secondary);
+    --surface-muted: var(--surface-2);
+    --primary: var(--brand);
+    --on-primary: var(--on-brand);
+    --secondary: var(--brand-soft);
+    --on-secondary: var(--brand-text);
+    --success-subtle: var(--success-soft);
+    --danger-subtle: var(--danger-soft);
+    --warning-subtle: var(--warning-soft);
+    --info-subtle: var(--info-soft);
+    --on-success-subtle: var(--success-text);
+    --on-danger-subtle: var(--danger-text);
+    --on-warning-subtle: var(--warning-text);
+    --on-info-subtle: var(--info-text);
   }
   /* html:root beats legacy :root.dark / html.dark / html[data-theme] rules. */
   html:root[data-theme='light-emerald'] {
@@ -2714,6 +2954,26 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     --shadow-md: 0 4px 10px -2px var(--shadow-color);
     --shadow-lg: 0 14px 28px -8px var(--shadow-color);
     --shadow-pop: 0 10px 32px -8px var(--shadow-color);
+    /* canonical token contract + per-theme on-* (added by ui-audit) */
+    --on-success: #FFFFFF;
+    --on-danger: #FFFFFF;
+    --on-warning: #FFFFFF;
+    --on-info: #FFFFFF;
+    --on-surface: var(--text-primary);
+    --on-surface-muted: var(--text-secondary);
+    --surface-muted: var(--surface-2);
+    --primary: var(--brand);
+    --on-primary: var(--on-brand);
+    --secondary: var(--brand-soft);
+    --on-secondary: var(--brand-text);
+    --success-subtle: var(--success-soft);
+    --danger-subtle: var(--danger-soft);
+    --warning-subtle: var(--warning-soft);
+    --info-subtle: var(--info-soft);
+    --on-success-subtle: var(--success-text);
+    --on-danger-subtle: var(--danger-text);
+    --on-warning-subtle: var(--warning-text);
+    --on-info-subtle: var(--info-text);
   }
   /* html:root beats legacy :root.dark / html.dark / html[data-theme] rules. */
   html:root[data-theme='dark-emerald'] {
@@ -2872,6 +3132,26 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     --shadow-md: 0 4px 10px -2px var(--shadow-color);
     --shadow-lg: 0 14px 28px -8px var(--shadow-color);
     --shadow-pop: 0 10px 32px -8px var(--shadow-color);
+    /* canonical token contract + per-theme on-* (added by ui-audit) */
+    --on-success: #0B0B0C;
+    --on-danger: #0B0B0C;
+    --on-warning: #0B0B0C;
+    --on-info: #0B0B0C;
+    --on-surface: var(--text-primary);
+    --on-surface-muted: var(--text-secondary);
+    --surface-muted: var(--surface-2);
+    --primary: var(--brand);
+    --on-primary: var(--on-brand);
+    --secondary: var(--brand-soft);
+    --on-secondary: var(--brand-text);
+    --success-subtle: var(--success-soft);
+    --danger-subtle: var(--danger-soft);
+    --warning-subtle: var(--warning-soft);
+    --info-subtle: var(--info-soft);
+    --on-success-subtle: var(--success-text);
+    --on-danger-subtle: var(--danger-text);
+    --on-warning-subtle: var(--warning-text);
+    --on-info-subtle: var(--info-text);
   }
   /* html:root beats legacy :root.dark / html.dark / html[data-theme] rules. */
   html:root[data-theme='light-forest'] {
@@ -3030,6 +3310,26 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     --shadow-md: 0 4px 10px -2px var(--shadow-color);
     --shadow-lg: 0 14px 28px -8px var(--shadow-color);
     --shadow-pop: 0 10px 32px -8px var(--shadow-color);
+    /* canonical token contract + per-theme on-* (added by ui-audit) */
+    --on-success: #FFFFFF;
+    --on-danger: #FFFFFF;
+    --on-warning: #FFFFFF;
+    --on-info: #FFFFFF;
+    --on-surface: var(--text-primary);
+    --on-surface-muted: var(--text-secondary);
+    --surface-muted: var(--surface-2);
+    --primary: var(--brand);
+    --on-primary: var(--on-brand);
+    --secondary: var(--brand-soft);
+    --on-secondary: var(--brand-text);
+    --success-subtle: var(--success-soft);
+    --danger-subtle: var(--danger-soft);
+    --warning-subtle: var(--warning-soft);
+    --info-subtle: var(--info-soft);
+    --on-success-subtle: var(--success-text);
+    --on-danger-subtle: var(--danger-text);
+    --on-warning-subtle: var(--warning-text);
+    --on-info-subtle: var(--info-text);
   }
   /* html:root beats legacy :root.dark / html.dark / html[data-theme] rules. */
   html:root[data-theme='dark-forest'] {
@@ -3188,6 +3488,26 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     --shadow-md: 0 4px 10px -2px var(--shadow-color);
     --shadow-lg: 0 14px 28px -8px var(--shadow-color);
     --shadow-pop: 0 10px 32px -8px var(--shadow-color);
+    /* canonical token contract + per-theme on-* (added by ui-audit) */
+    --on-success: #0B0B0C;
+    --on-danger: #0B0B0C;
+    --on-warning: #0B0B0C;
+    --on-info: #0B0B0C;
+    --on-surface: var(--text-primary);
+    --on-surface-muted: var(--text-secondary);
+    --surface-muted: var(--surface-2);
+    --primary: var(--brand);
+    --on-primary: var(--on-brand);
+    --secondary: var(--brand-soft);
+    --on-secondary: var(--brand-text);
+    --success-subtle: var(--success-soft);
+    --danger-subtle: var(--danger-soft);
+    --warning-subtle: var(--warning-soft);
+    --info-subtle: var(--info-soft);
+    --on-success-subtle: var(--success-text);
+    --on-danger-subtle: var(--danger-text);
+    --on-warning-subtle: var(--warning-text);
+    --on-info-subtle: var(--info-text);
   }
   /* html:root beats legacy :root.dark / html.dark / html[data-theme] rules. */
   html:root[data-theme='light-teal'] {
@@ -3346,6 +3666,26 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     --shadow-md: 0 4px 10px -2px var(--shadow-color);
     --shadow-lg: 0 14px 28px -8px var(--shadow-color);
     --shadow-pop: 0 10px 32px -8px var(--shadow-color);
+    /* canonical token contract + per-theme on-* (added by ui-audit) */
+    --on-success: #FFFFFF;
+    --on-danger: #FFFFFF;
+    --on-warning: #FFFFFF;
+    --on-info: #FFFFFF;
+    --on-surface: var(--text-primary);
+    --on-surface-muted: var(--text-secondary);
+    --surface-muted: var(--surface-2);
+    --primary: var(--brand);
+    --on-primary: var(--on-brand);
+    --secondary: var(--brand-soft);
+    --on-secondary: var(--brand-text);
+    --success-subtle: var(--success-soft);
+    --danger-subtle: var(--danger-soft);
+    --warning-subtle: var(--warning-soft);
+    --info-subtle: var(--info-soft);
+    --on-success-subtle: var(--success-text);
+    --on-danger-subtle: var(--danger-text);
+    --on-warning-subtle: var(--warning-text);
+    --on-info-subtle: var(--info-text);
   }
   /* html:root beats legacy :root.dark / html.dark / html[data-theme] rules. */
   html:root[data-theme='dark-teal'] {
@@ -3504,6 +3844,26 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     --shadow-md: 0 4px 10px -2px var(--shadow-color);
     --shadow-lg: 0 14px 28px -8px var(--shadow-color);
     --shadow-pop: 0 10px 32px -8px var(--shadow-color);
+    /* canonical token contract + per-theme on-* (added by ui-audit) */
+    --on-success: #0B0B0C;
+    --on-danger: #0B0B0C;
+    --on-warning: #0B0B0C;
+    --on-info: #0B0B0C;
+    --on-surface: var(--text-primary);
+    --on-surface-muted: var(--text-secondary);
+    --surface-muted: var(--surface-2);
+    --primary: var(--brand);
+    --on-primary: var(--on-brand);
+    --secondary: var(--brand-soft);
+    --on-secondary: var(--brand-text);
+    --success-subtle: var(--success-soft);
+    --danger-subtle: var(--danger-soft);
+    --warning-subtle: var(--warning-soft);
+    --info-subtle: var(--info-soft);
+    --on-success-subtle: var(--success-text);
+    --on-danger-subtle: var(--danger-text);
+    --on-warning-subtle: var(--warning-text);
+    --on-info-subtle: var(--info-text);
   }
   /* html:root beats legacy :root.dark / html.dark / html[data-theme] rules. */
   html:root[data-theme='light-rose'] {
@@ -3662,6 +4022,26 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     --shadow-md: 0 4px 10px -2px var(--shadow-color);
     --shadow-lg: 0 14px 28px -8px var(--shadow-color);
     --shadow-pop: 0 10px 32px -8px var(--shadow-color);
+    /* canonical token contract + per-theme on-* (added by ui-audit) */
+    --on-success: #FFFFFF;
+    --on-danger: #FFFFFF;
+    --on-warning: #FFFFFF;
+    --on-info: #FFFFFF;
+    --on-surface: var(--text-primary);
+    --on-surface-muted: var(--text-secondary);
+    --surface-muted: var(--surface-2);
+    --primary: var(--brand);
+    --on-primary: var(--on-brand);
+    --secondary: var(--brand-soft);
+    --on-secondary: var(--brand-text);
+    --success-subtle: var(--success-soft);
+    --danger-subtle: var(--danger-soft);
+    --warning-subtle: var(--warning-soft);
+    --info-subtle: var(--info-soft);
+    --on-success-subtle: var(--success-text);
+    --on-danger-subtle: var(--danger-text);
+    --on-warning-subtle: var(--warning-text);
+    --on-info-subtle: var(--info-text);
   }
   /* html:root beats legacy :root.dark / html.dark / html[data-theme] rules. */
   html:root[data-theme='dark-rose'] {
@@ -3820,6 +4200,26 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
     --shadow-md: 0 4px 10px -2px var(--shadow-color);
     --shadow-lg: 0 14px 28px -8px var(--shadow-color);
     --shadow-pop: 0 10px 32px -8px var(--shadow-color);
+    /* canonical token contract + per-theme on-* (added by ui-audit) */
+    --on-success: #0B0B0C;
+    --on-danger: #0B0B0C;
+    --on-warning: #0B0B0C;
+    --on-info: #0B0B0C;
+    --on-surface: var(--text-primary);
+    --on-surface-muted: var(--text-secondary);
+    --surface-muted: var(--surface-2);
+    --primary: var(--brand);
+    --on-primary: var(--on-brand);
+    --secondary: var(--brand-soft);
+    --on-secondary: var(--brand-text);
+    --success-subtle: var(--success-soft);
+    --danger-subtle: var(--danger-soft);
+    --warning-subtle: var(--warning-soft);
+    --info-subtle: var(--info-soft);
+    --on-success-subtle: var(--success-text);
+    --on-danger-subtle: var(--danger-text);
+    --on-warning-subtle: var(--warning-text);
+    --on-info-subtle: var(--info-text);
   }
 
 @media print {

@@ -148,7 +148,6 @@ label { display: grid; gap: 0.35rem; font-size: 0.85rem; font-weight: 600; color
   border-radius: 1.25rem;
   background: var(--surface);
   padding: 2rem;
-  box-shadow: var(--shadow-md);
   backdrop-filter: blur(10px);
 }
 .login-card__header { margin-bottom: 0.4rem; text-align: center; }
@@ -164,7 +163,6 @@ label { display: grid; gap: 0.35rem; font-size: 0.85rem; font-weight: 600; color
   font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.05em;
-  box-shadow: 0 10px 24px -12px var(--brand);
 }
 .login-card__footer { margin: 0.25rem 0 0; color: var(--ink-muted); font-size: 0.75rem; line-height: 1.5; text-align: center; }
 
@@ -208,7 +206,6 @@ label { display: grid; gap: 0.35rem; font-size: 0.85rem; font-weight: 600; color
 .routes a.active, .routes button.active, .routes a[aria-current="page"], .routes button[aria-current="page"] {
   background: var(--brand);
   color: var(--ll-white);
-  box-shadow: 0 8px 20px -10px var(--brand);
 }
 .content { flex: 1; padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 2.5rem; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
@@ -221,11 +218,10 @@ label { display: grid; gap: 0.35rem; font-size: 0.85rem; font-weight: 600; color
   border-radius: 1rem;
   background: var(--surface);
   padding: 1.1rem;
-  box-shadow: var(--shadow-sm);
 }
 .tiles p, .stat-card__label { margin: 0; color: var(--ink-muted); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 .tiles strong, .stat-card__value { display: block; margin-top: 0.45rem; font-size: 1.4rem; letter-spacing: -0.02em; }
-.table-wrap { overflow-x: auto; margin-top: 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); box-shadow: var(--shadow-sm); }
+.table-wrap { overflow-x: auto; margin-top: 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
 table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
 th, td { border-bottom: 1px solid var(--line); padding: 0.7rem 0.85rem; text-align: left; vertical-align: top; }
 th { background: var(--surface-2); color: var(--ink-soft); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
@@ -239,7 +235,6 @@ tbody tr:last-child td { border-bottom: 0; }
   border-radius: 1rem;
   background: var(--surface);
   padding: 1.15rem;
-  box-shadow: var(--shadow-sm);
 }
 .editor h2, .editor h3, .panel h2, .panel h3 { margin: 0; font-size: 1rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
@@ -262,7 +257,6 @@ tbody tr:last-child td { border-bottom: 0; }
   border-radius: 0.85rem;
   background: var(--surface);
   padding: 0.8rem 0.9rem;
-  box-shadow: var(--shadow-sm);
 }
 .scan-summary p { margin: 0; color: var(--ink-muted); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
 .scan-summary strong { display: block; margin-top: 0.3rem; font-size: 1.4rem; letter-spacing: -0.02em; }
@@ -294,7 +288,7 @@ tbody tr:last-child td { border-bottom: 0; }
 
 /* Admin-overview page blocks for the rebuilt standalone apps */
 .page { display: grid; gap: 1.25rem; }
-.hero-band { position: relative; overflow: hidden; border-radius: 1.1rem; background: linear-gradient(135deg, var(--ll-blue), color-mix(in srgb, var(--ll-blue) 72%, var(--ll-black))); padding: 1.5rem 1.6rem; color: var(--ll-white); box-shadow: var(--shadow-md); }
+.hero-band { position: relative; overflow: hidden; border-radius: 1.1rem; background: linear-gradient(135deg, var(--ll-blue), color-mix(in srgb, var(--ll-blue) 72%, var(--ll-black))); padding: 1.5rem 1.6rem; color: var(--ll-white); }
 .hero-band__grid { position: absolute; inset: 0; background-image: linear-gradient(color-mix(in srgb, var(--ll-white) 8%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--ll-white) 8%, transparent) 1px, transparent 1px); background-size: 26px 26px; mask-image: linear-gradient(to right, var(--ll-black), transparent 85%); }
 .hero-band__content { position: relative; display: flex; align-items: center; gap: 1rem; }
 .hero-band__icon { display: grid; height: 3rem; width: 3rem; flex: 0 0 auto; place-items: center; border: 1px solid color-mix(in srgb, var(--ll-white) 28%, transparent); border-radius: 0.9rem; background: color-mix(in srgb, var(--ll-white) 14%, transparent); }
@@ -327,7 +321,6 @@ tbody tr:last-child td { border-bottom: 0; }
   border-radius: 0.85rem;
   background: var(--surface);
   padding: 0.35rem;
-  box-shadow: var(--shadow-sm);
 }
 .qr-tabs button {
   flex: 0 0 auto;
@@ -345,7 +338,6 @@ tbody tr:last-child td { border-bottom: 0; }
 .qr-tabs button.active {
   background: var(--brand);
   color: var(--ll-white);
-  box-shadow: 0 8px 18px -10px var(--brand);
 }
 .qr-panel {
   max-width: none;
