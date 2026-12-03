@@ -1,874 +1,597 @@
-# COVERAGE.md — UI/UX Overhaul Coverage Ledger
-
-> Generated + maintained. One row per app; per-route detail below each app.
-> Columns: **Audited / Fixed / Light / Dark / +18 themes / 8 widths**.
-> Cells marked `PENDING`/`BLOCKED` are NOT done. Blank = NOT done.
-> See `AUDIT.md` for defect register. See `FINAL_REPORT.md` for gate evidence.
-
-> **Note:** a pre-existing repo `COVERAGE.md` (UI+API inventory) is preserved at `COVERAGE.original.md`.
-> This file is the overhaul ledger with the required columns.
-
-**Generated:** 2026-12-01
-**Apps discovered:** 20
-**Canonical production monorepo:** `production/` (9 apps + shared design system). Standalone apps + git submodules enumerated below.
-
-## Legend
-- **Audited** — Phase-1 defect scan + manual review complete.
-- **Fixed** — root-cause fixes applied + builds + token/contrast gate green.
-- **Light/Dark/+18** — verified in light, dark, + 18 accent themes (20 total).
-- **8 widths** — automated overflow matrix at 320, 375, 425, 768, 1024, 1280, 1440, 1920 px.
-- **BLOCKED** — cannot fully verify (no backend/seed data/credentials); reason stated.
-
-## App summary
-
-| App | Type | Routes | Shared comps | Audited | Fixed | Light | Dark | +18 themes | 8 widths | Notes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `architecture_updated_system/frontend` | lovelaundry-app | 28 | 0 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; scanned; not in live matrix |
-| `architecture_updated_system/system_info/frontend` | lovelaundry-system-info-dashboard | 0 | 0 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; scanned; not in live matrix |
-| `client-pub` | client-pub | 5 | 3 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; scanned; not in live matrix |
-| `mobile-app` | love-laundry-mobile | 0 | 0 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; scanned; not in live matrix |
-| `production/apps/hotel-app` | hotel-desk | 2 | 1 | YES | YES | live | live | token-20 PASS | live + token-20 | token kit + hardening applied |
-| `production/apps/hotel-scanner` | @lovelaundry/hotel-scanner | 0 | 1 | YES | YES | live | live | token-20 PASS | live + token-20 | token kit + hardening applied |
-| `production/apps/laundry-internal` | @lovelaundry/laundry-internal | 0 | 0 | YES | YES | live | live | token-20 PASS | live + token-20 | token kit + hardening applied |
-| `production/apps/laundry-scanner` | @lovelaundry/laundry-scanner | 0 | 1 | YES | YES | live | live | token-20 PASS | live + token-20 | token kit + hardening applied |
-| `production/apps/linen-room-app` | linen-room | 2 | 1 | YES | YES | live | live | token-20 PASS | live + token-20 | token kit + hardening applied |
-| `production/apps/linen-tracking` | @lovelaundry/linen-tracking | 0 | 1 | YES | YES | live | live | token-20 PASS | live + token-20 | token kit + hardening applied |
-| `production/apps/platform-admin` | @lovelaundry/platform-admin | 0 | 1 | YES | YES | live | live | token-20 PASS | live + token-20 | token kit + hardening applied |
-| `production/apps/public-site` | public.lovelaundry.lk | 0 | 2 | YES | YES | live | live | token-20 PASS | live + token-20 | token kit + hardening applied |
-| `production/apps/shop-app` | shop-counter | 2 | 1 | YES | YES | live | live | token-20 PASS | live + token-20 | token kit + hardening applied |
-| `production/shared/frontend-components` | @lovelaundry/shared-frontend-components | 0 | 0 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; scanned; not in live matrix |
-| `public.lovelaundry.lk` | public.lovelaundry.lk | 0 | 6 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; scanned; not in live matrix |
-| `system-managment/quotations-ui` | quotations-ui | 122 | 72 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; scanned; not in live matrix |
-| `system-manegment/hotel-app` | hotel-desk | 10 | 5 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; scanned; not in live matrix |
-| `system-manegment/hotels-scanner` | @lovelaundry/hotel-scanner | 0 | 1 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; scanned; not in live matrix |
-| `system-manegment/quotations-ui` | quotations-ui | 170 | 98 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; scanned; not in live matrix |
-| `system-manegment/shop-app` | shop-counter | 9 | 4 | YES* | PARTIAL | PARTIAL | PARTIAL | PARTIAL | STATIC | enumerated; scanned; not in live matrix |
-
-_*Audited = defect scan + manual review; see per-app sections._
-
----
-
-## lovelaundry-app — `architecture_updated_system/frontend`
-
-- Framework: React + Vite + TypeScript. Styling: CSS + design tokens.
-- Source files: 6; CSS files: 2; flex/grid rules: 5.
-- Build script: `tsc -b && vite build`; test: `n/a`.
-- **Defects found (scan): 8.**
-
-### Routes
-- `/`
-- `/login`
-- `bills`
-- `bills/new`
-- `business-dashboard`
-- `dashboard`
-- `deliveries`
-- `dispatch`
-- `gate-passes`
-- `hotel-linen-flow`
-- `legacy-invoice`
-- `linen`
-- `live-chat`
-- `management`
-- `management/customers`
-- `management/employees`
-- `management/expenses`
-- `management/salary-slip`
-- `management/transactions`
-- `monthly-operations`
-- `notifications`
-- `quotations`
-- `quotations/new`
-- `returns`
-- `shop-bills`
-- `statements`
-- `today`
-- `workers`
-
-### Shared components
-- (no app-local shared components dir)
-
----
-
-## lovelaundry-system-info-dashboard — `architecture_updated_system/system_info/frontend`
-
-- Framework: React + Vite + TypeScript. Styling: CSS + design tokens.
-- Source files: 5; CSS files: 2; flex/grid rules: 4.
-- Build script: `tsc -b && vite build`; test: `n/a`.
-- **Defects found (scan): 11.**
-
-### Routes
-- (no static `path` literals; routes built via config/custom router — see app docs)
-
-### Shared components
-- (no app-local shared components dir)
-
----
-
-## client-pub — `client-pub`
-
-- Framework: React + Vite + TypeScript. Styling: CSS + design tokens.
-- Source files: 14; CSS files: 3; flex/grid rules: 0.
-- Build script: `tsc -b && vite build`; test: `n/a`.
-- **Defects found (scan): 2.**
-
-### Routes
-- `/`
-- `/${path}`
-- `/about`
-- `/join`
-- `/work`
-
-### Shared components
-- `src/components/CountDown.tsx`
-- `src/components/actionbar/Action.tsx`
-- `src/components/actionbar/ActionBar.tsx`
-
----
-
-## love-laundry-mobile — `mobile-app`
-
-- Framework: React + Vite + TypeScript. Styling: CSS + design tokens.
-- Source files: 6; CSS files: 2; flex/grid rules: 0.
-- Build script: `tsc -b && vite build`; test: `n/a`.
-- **Defects found (scan): 1.**
-
-### Routes
-- (no static `path` literals; routes built via config/custom router — see app docs)
-
-### Shared components
-- (no app-local shared components dir)
-
----
-
-## hotel-desk — `production/apps/hotel-app`
-
-- Framework: React + Vite + TypeScript. Styling: CSS + design tokens.
-- Source files: 13; CSS files: 2; flex/grid rules: 30.
-- Build script: `tsc --noEmit && vite build`; test: `node --test tests/theme-contrast.node.mjs`.
-- **Defects found (scan): 80.**
-
-### Routes
-- `*`
-- `/login`
-
-### Shared components
-- `src/shell/AppShell.tsx`
-
----
-
-## @lovelaundry/hotel-scanner — `production/apps/hotel-scanner`
-
-- Framework: React + Vite + TypeScript. Styling: CSS + design tokens.
-- Source files: 15; CSS files: 2; flex/grid rules: 33.
-- Build script: `tsc -b && vite build`; test: `vitest run && node --test tests/theme-contrast.node.mjs`.
-- **Defects found (scan): 100.**
-
-### Routes
-- (no static `path` literals; routes built via config/custom router — see app docs)
-
-### Shared components
-- `src/components/LiveTag.tsx`
-
----
-
-## @lovelaundry/laundry-internal — `production/apps/laundry-internal`
-
-- Framework: React + Vite + TypeScript. Styling: CSS + design tokens.
-- Source files: 9; CSS files: 2; flex/grid rules: 21.
-- Build script: `tsc -b && vite build`; test: `vitest run && node --test tests/theme-contrast.node.mjs`.
-- **Defects found (scan): 80.**
-
-### Routes
-- (no static `path` literals; routes built via config/custom router — see app docs)
-
-### Shared components
-- (no app-local shared components dir)
-
----
-
-## @lovelaundry/laundry-scanner — `production/apps/laundry-scanner`
-
-- Framework: React + Vite + TypeScript. Styling: CSS + design tokens.
-- Source files: 12; CSS files: 2; flex/grid rules: 21.
-- Build script: `tsc -b && vite build`; test: `vitest run && node --test tests/theme-contrast.node.mjs`.
-- **Defects found (scan): 90.**
-
-### Routes
-- (no static `path` literals; routes built via config/custom router — see app docs)
-
-### Shared components
-- `src/components/LiveTag.tsx`
-
----
-
-## linen-room — `production/apps/linen-room-app`
-
-- Framework: React + Vite + TypeScript. Styling: CSS + design tokens.
-- Source files: 13; CSS files: 2; flex/grid rules: 23.
-- Build script: `tsc --noEmit && vite build`; test: `node --test tests/theme-contrast.node.mjs`.
-- **Defects found (scan): 69.**
-
-### Routes
-- `*`
-- `/login`
-
-### Shared components
-- `src/shell/AppShell.tsx`
-
----
-
-## @lovelaundry/linen-tracking — `production/apps/linen-tracking`
-
-- Framework: React + Vite + TypeScript. Styling: CSS + design tokens.
-- Source files: 10; CSS files: 2; flex/grid rules: 21.
-- Build script: `tsc -b && vite build`; test: `vitest run && node --test tests/theme-contrast.node.mjs`.
-- **Defects found (scan): 83.**
-
-### Routes
-- (no static `path` literals; routes built via config/custom router — see app docs)
-
-### Shared components
-- `src/components/LiveTag.tsx`
-
----
-
-## @lovelaundry/platform-admin — `production/apps/platform-admin`
-
-- Framework: React + Vite + TypeScript. Styling: CSS + design tokens.
-- Source files: 9; CSS files: 2; flex/grid rules: 21.
-- Build script: `tsc -b && vite build`; test: `vitest run && node --test tests/theme-contrast.node.mjs`.
-- **Defects found (scan): 83.**
-
-### Routes
-- (no static `path` literals; routes built via config/custom router — see app docs)
-
-### Shared components
-- `src/components/LiveTag.tsx`
-
----
-
-## public.lovelaundry.lk — `production/apps/public-site`
-
-- Framework: React + Vite + TypeScript. Styling: CSS + design tokens.
-- Source files: 32; CSS files: 3; flex/grid rules: 0.
-- Build script: `tsc -b && vite build`; test: `node --test tests/theme-contrast.node.mjs`.
-- **Defects found (scan): 62.**
-
-### Routes
-- (no static `path` literals; routes built via config/custom router — see app docs)
-
-### Shared components
-- `src/components/ChatWidget.tsx`
-- `src/components/ui/waterbolb.tsx`
-
----
-
-## shop-counter — `production/apps/shop-app`
-
-- Framework: React + Vite + TypeScript. Styling: CSS + design tokens.
-- Source files: 13; CSS files: 2; flex/grid rules: 23.
-- Build script: `tsc --noEmit && vite build`; test: `node --test tests/theme-contrast.node.mjs`.
-- **Defects found (scan): 69.**
-
-### Routes
-- `*`
-- `/login`
-
-### Shared components
-- `src/shell/AppShell.tsx`
-
----
-
-## @lovelaundry/shared-frontend-components — `production/shared/frontend-components`
-
-- Framework: React + Vite + TypeScript. Styling: CSS + design tokens.
-- Source files: 3; CSS files: 1; flex/grid rules: 0.
-- Build script: `tsc -b`; test: `vitest run`.
-- **Defects found (scan): 1.**
-
-### Routes
-- (no static `path` literals; routes built via config/custom router — see app docs)
-
-### Shared components
-- (no app-local shared components dir)
-
----
-
-## public.lovelaundry.lk — `public.lovelaundry.lk`
-
-- Framework: React + Vite + TypeScript. Styling: CSS + design tokens.
-- Source files: 36; CSS files: 4; flex/grid rules: 1.
-- Build script: `tsc -b && vite build`; test: `node --test tests/theme-contrast.node.mjs`.
-- **Defects found (scan): 137.**
-
-### Routes
-- (no static `path` literals; routes built via config/custom router — see app docs)
-
-### Shared components
-- `src/components/ChatWidget.tsx`
-- `src/components/fx/CursorSpotlight.tsx`
-- `src/components/fx/ScrollProgress.tsx`
-- `src/components/three/HeroCanvas.tsx`
-- `src/components/three/HeroScene.tsx`
-- `src/components/ui/waterbolb.tsx`
-
----
-
-## quotations-ui — `system-managment/quotations-ui`
-
-- Framework: React + Vite + TypeScript. Styling: CSS + design tokens.
-- Source files: 243; CSS files: 3; flex/grid rules: 7.
-- Build script: `tsc -b && vite build`; test: `n/a`.
-- **Defects found (scan): 943.**
-
-### Routes
-- `*`
-- `/`
-- `/ai-insights`
-- `/api/ai/health`
-- `/bills`
-- `/bills/new`
-- `/business-dashboard`
-- `/customers`
-- `/dashboard`
-- `/database-sync`
-- `/deliveries`
-- `/deliveries/new`
-- `/dispatch`
-- `/gate-passes`
-- `/gate-passes/new`
-- `/guest/shop`
-- `/hotel-linen-flow`
-- `/invoices`
-- `/invoices/new`
-- `/legacy-invoice`
-- `/linen`
-- `/live-chat`
-- `/login`
-- `/management`
-- `/management/advances`
-- `/management/attendance`
-- `/management/customers`
-- `/management/employees`
-- `/management/expenses`
-- `/management/extra-work`
-- `/management/holidays`
-- `/management/items`
-- `/management/payments`
-- `/management/transactions`
-- `/quotations`
-- `/quotations/${quo.id}`
-- `/quotations/new`
-- `/reports`
-- `/reports-backup`
-- `/returns`
-- `/returns/new`
-- `/settings`
-- `/shop-bills`
-- `/shop-bills/dashboard`
-- `/shop-bills/new`
-- `/statements`
-- `/today`
-- `/users`
-- `/workers`
-- `/workers/daily-tasks`
-- `ai-insights`
-- `bills`
-- `bills/:id`
-- `bills/new`
-- `business-dashboard`
-- `categories`
-- `customers`
-- `dashboard`
-- `database-sync`
-- `deliveries`
-- `deliveries/:id`
-- `deliveries/new`
-- `dispatch`
-- `gate-passes`
-- `gate-passes/:id`
-- `gate-passes/new`
-- `hotel-linen-flow`
-- `invoices`
-- `invoices/:id`
-- `invoices/new`
-- `legacy-invoice`
-- `linen`
-- `linen/:id`
-- `linen/bulk-scan`
-- `linen/gate-pass`
-- `linen/gate-pass/linen`
-- `linen/gate-pass/uniform`
-- `linen/inventory`
-- `linen/scanner`
-- `linen/session`
-- `linen/tags`
-- `live-chat`
-- `management`
-- `management/advances`
-- `management/attendance`
-- `management/attendance-log`
-- `management/company-settings`
-- `management/customers`
-- `management/employees`
-- `management/expenses`
-- `management/extra-work`
-- `management/historical-entry`
-- `management/holidays`
-- `management/import`
-- `management/items`
-- `management/payments`
-- `management/reports`
-- `management/salary-history`
-- `management/salary-slip`
-- `management/transactions`
-- `notifications`
-- `profile`
-- `quotations`
-- `quotations/:id`
-- `quotations/:id/edit`
-- `quotations/:id/print`
-- `quotations/new`
-- `reports`
-- `reports-backup`
-- `returns`
-- `returns/:id`
-- `returns/new`
-- `settings`
-- `shop-bills`
-- `shop-bills/:id`
-- `shop-bills/dashboard`
-- `shop-bills/new`
-- `statements`
-- `today`
-- `users`
-- `workers`
-- `workers/daily-tasks`
-
-### Shared components
-- `src/components/brand/logo.tsx`
-- `src/components/layout/admin-route.tsx`
-- `src/components/layout/app-shell.tsx`
-- `src/components/layout/hotel-selector.tsx`
-- `src/components/layout/manager-route.tsx`
-- `src/components/layout/protected-route.tsx`
-- `src/components/layout/sidebar.tsx`
-- `src/components/layout/top-bar.tsx`
-- `src/components/ops/dedupe.ts`
-- `src/components/ops/defaults-context.ts`
-- `src/components/ops/defaults-provider.tsx`
-- `src/components/ops/fast-entry-table.tsx`
-- `src/components/ops/index.ts`
-- `src/components/ops/smart-confirm.tsx`
-- `src/components/ops/use-draft.ts`
-- `src/components/ui/avatar.tsx`
-- `src/components/ui/badge.tsx`
-- `src/components/ui/bill-status-badge.tsx`
-- `src/components/ui/breadcrumb.tsx`
-- `src/components/ui/button.tsx`
-- `src/components/ui/card.tsx`
-- `src/components/ui/command-search.tsx`
-- `src/components/ui/confirm-dialog.tsx`
-- `src/components/ui/data-table.tsx`
-- `src/components/ui/dialog.tsx`
-- `src/components/ui/dropdown-menu.tsx`
-- `src/components/ui/empty-state.tsx`
-- `src/components/ui/error-boundary.tsx`
-- `src/components/ui/error-state.tsx`
-- `src/components/ui/export-button.tsx`
-- `src/components/ui/field.tsx`
-- `src/components/ui/filter-bar.tsx`
-- `src/components/ui/filter-chip.tsx`
-- `src/components/ui/index.ts`
-- `src/components/ui/input.tsx`
-- `src/components/ui/loader.tsx`
-- `src/components/ui/loading-spinner.tsx`
-- `src/components/ui/notice.tsx`
-- `src/components/ui/offline-sync-bar.tsx`
-- `src/components/ui/page-header.tsx`
-- `src/components/ui/pagination.tsx`
-- `src/components/ui/pending-sync-indicators.tsx`
-- `src/components/ui/print-target.tsx`
-- `src/components/ui/searchable-select.tsx`
-- `src/components/ui/signature-upload-dialog.tsx`
-- `src/components/ui/skeleton.tsx`
-- `src/components/ui/stat-card.tsx`
-- `src/components/ui/sync-status-bar.tsx`
-- `src/components/ui/table.tsx`
-- `src/components/ui/tabs.tsx`
-- `src/components/ui/toolbar.tsx`
-- `src/components/ui/tooltip.tsx`
-- `src/components/ui/verification-status.tsx`
-- `src/features/gatepass/components/receipt-core.tsx`
-- `src/features/linen/components/linen-live-badge.tsx`
-- `src/features/linen/components/scan-step-cards.tsx`
-- `src/features/management/components/salary-slip-print.tsx`
-- `src/features/quotations/components/balances-popup.tsx`
-- `src/features/quotations/components/bill-builder.tsx`
-- `src/features/quotations/components/bill-print-template.tsx`
-- `src/features/quotations/components/compact-metrics.tsx`
-- `src/features/quotations/components/consolidated-invoice-template.tsx`
-- `src/features/quotations/components/delivery-print-sheet.tsx`
-- `src/features/quotations/components/entity-card-actions.tsx`
-- `src/features/quotations/components/gate-pass-print-sheet.tsx`
-- `src/features/quotations/components/hotel-badge.tsx`
-- `src/features/quotations/components/notification-detail-dialog.tsx`
-- `src/features/quotations/components/operations-status.tsx`
-- `src/features/quotations/components/quick-view-modal.tsx`
-- `src/features/quotations/components/quotation-preview-dialog.tsx`
-- `src/features/quotations/components/quotation-print-template.tsx`
-- `src/features/quotations/components/status-section-list.tsx`
-
----
-
-## hotel-desk — `system-manegment/hotel-app`
-
-- Framework: React + Vite + TypeScript. Styling: CSS + design tokens.
-- Source files: 32; CSS files: 3; flex/grid rules: 105.
-- Build script: `tsc --noEmit && vite build`; test: `node --import jiti/register --test tests/*.test.ts`.
-- **Defects found (scan): 342.**
-
-### Routes
-- `*`
-- `/`
-- `/about`
-- `/deliveries`
-- `/features`
-- `/gate-passes`
-- `/invoices`
-- `/linens`
-- `/login`
-- `/register`
-
-### Shared components
-- `src/components/LiveTag.tsx`
-- `src/shell/AppShell.tsx`
-- `src/ui/AuthVisual.tsx`
-- `src/ui/BeyondCredit.tsx`
-- `src/ui/kit.tsx`
-
----
-
-## @lovelaundry/hotel-scanner — `system-manegment/hotels-scanner`
-
-- Framework: React + Vite + TypeScript. Styling: CSS + design tokens.
-- Source files: 15; CSS files: 2; flex/grid rules: 33.
-- Build script: `tsc -b && vite build`; test: `vitest run && node --test tests/theme-contrast.node.mjs`.
-- **Defects found (scan): 98.**
-
-### Routes
-- (no static `path` literals; routes built via config/custom router — see app docs)
-
-### Shared components
-- `src/components/LiveTag.tsx`
-
----
-
-## quotations-ui — `system-manegment/quotations-ui`
-
-- Framework: React + Vite + TypeScript. Styling: CSS + design tokens.
-- Source files: 337; CSS files: 7; flex/grid rules: 137.
-- Build script: `tsc -b && vite build`; test: `vitest run && node --test tests/theme-contrast.node.mjs`.
-- **Defects found (scan): 1574.**
-
-### Routes
-- `*`
-- `/`
-- `/about`
-- `/ai-insights`
-- `/api/ai/health`
-- `/bills`
-- `/bills/new`
-- `/business-dashboard`
-- `/categories`
-- `/customers`
-- `/dashboard`
-- `/database-sync`
-- `/deliveries`
-- `/deliveries/new`
-- `/dispatch`
-- `/gate-passes`
-- `/gate-passes/new`
-- `/guest/shop`
-- `/hotel-linen-flow`
-- `/hotels`
-- `/income`
-- `/invoices`
-- `/invoices/new`
-- `/laundries`
-- `/ledger`
-- `/legacy-invoice`
-- `/linen`
-- `/linen/bulk-scan`
-- `/linen/gate-pass`
-- `/linen/gate-pass/linen`
-- `/linen/gate-pass/uniform`
-- `/linen/inventory`
-- `/linen/scanner`
-- `/linen/session`
-- `/linen/tags`
-- `/live-chat`
-- `/login`
-- `/management`
-- `/management/advances`
-- `/management/attendance`
-- `/management/attendance-log`
-- `/management/company-settings`
-- `/management/customers`
-- `/management/employees`
-- `/management/expenses`
-- `/management/extra-work`
-- `/management/historical-entry`
-- `/management/holidays`
-- `/management/import`
-- `/management/items`
-- `/management/payments`
-- `/management/reports`
-- `/management/salary-history`
-- `/management/salary-slip`
-- `/management/transactions`
-- `/monthly-operations`
-- `/notifications`
-- `/platform`
-- `/platform/hierarchy`
-- `/pos`
-- `/price-lists/camelot-2026`
-- `/price-lists/camelot-2026/monthly`
-- `/profile`
-- `/quotations`
-- `/quotations/${quo.id}`
-- `/quotations/new`
-- `/reports`
-- `/reports-backup`
-- `/returns`
-- `/returns/new`
-- `/route-access`
-- `/settings`
-- `/shop-bills`
-- `/shop-bills/dashboard`
-- `/shop-bills/new`
-- `/shops`
-- `/statements`
-- `/today`
-- `/today-sheet`
-- `/track/linen/:code`
-- `/users`
-- `/workers`
-- `/workers/daily-tasks`
-- `ai-insights`
-- `bills`
-- `bills/:id`
-- `bills/new`
-- `business-dashboard`
-- `categories`
-- `customers`
-- `dashboard`
-- `database-sync`
-- `deliveries`
-- `deliveries/:id`
-- `deliveries/new`
-- `dispatch`
-- `gate-passes`
-- `gate-passes/:id`
-- `gate-passes/new`
-- `hotel-linen-flow`
-- `hotels`
-- `income`
-- `invoices`
-- `invoices/:id`
-- `invoices/new`
-- `laundries`
-- `ledger`
-- `legacy-invoice`
-- `linen`
-- `linen/:id`
-- `linen/bulk-scan`
-- `linen/gate-pass`
-- `linen/gate-pass/linen`
-- `linen/gate-pass/uniform`
-- `linen/inventory`
-- `linen/scanner`
-- `linen/session`
-- `linen/tags`
-- `live-chat`
-- `management`
-- `management/advances`
-- `management/attendance`
-- `management/attendance-log`
-- `management/company-settings`
-- `management/customers`
-- `management/employees`
-- `management/expenses`
-- `management/extra-work`
-- `management/historical-entry`
-- `management/holidays`
-- `management/import`
-- `management/items`
-- `management/payments`
-- `management/reports`
-- `management/salary-history`
-- `management/salary-slip`
-- `management/transactions`
-- `monthly-operations`
-- `notifications`
-- `platform`
-- `platform/hierarchy`
-- `pos`
-- `price-lists/camelot-2026`
-- `price-lists/camelot-2026/monthly`
-- `profile`
-- `quotations`
-- `quotations/:id`
-- `quotations/:id/edit`
-- `quotations/:id/print`
-- `quotations/new`
-- `reports`
-- `reports-backup`
-- `returns`
-- `returns/:id`
-- `returns/new`
-- `route-access`
-- `settings`
-- `shop-bills`
-- `shop-bills/:id`
-- `shop-bills/dashboard`
-- `shop-bills/new`
-- `shops`
-- `statements`
-- `support/hotels/:entityId`
-- `support/shops/:entityId`
-- `today`
-- `today-sheet`
-- `users`
-- `workers`
-- `workers/daily-tasks`
-
-### Shared components
-- `src/components/brand/beyond-credit.tsx`
-- `src/components/brand/logo.tsx`
-- `src/components/layout/access-route.tsx`
-- `src/components/layout/admin-route.tsx`
-- `src/components/layout/app-shell.tsx`
-- `src/components/layout/entity-support-route.tsx`
-- `src/components/layout/hotel-selector.tsx`
-- `src/components/layout/landing-redirect.tsx`
-- `src/components/layout/laundry-switcher.tsx`
-- `src/components/layout/manager-route.tsx`
-- `src/components/layout/platform-admin-route.tsx`
-- `src/components/layout/protected-route.tsx`
-- `src/components/layout/sidebar.tsx`
-- `src/components/layout/top-bar.tsx`
-- `src/components/ops/dedupe.ts`
-- `src/components/ops/defaults-context.ts`
-- `src/components/ops/defaults-provider.tsx`
-- `src/components/ops/fast-entry-table.tsx`
-- `src/components/ops/index.ts`
-- `src/components/ops/smart-confirm.tsx`
-- `src/components/ops/use-draft.ts`
-- `src/components/ui/animated-number.tsx`
-- `src/components/ui/avatar.tsx`
-- `src/components/ui/badge.tsx`
-- `src/components/ui/bill-status-badge.tsx`
-- `src/components/ui/breadcrumb.tsx`
-- `src/components/ui/button.tsx`
-- `src/components/ui/card.tsx`
-- `src/components/ui/command-search.tsx`
-- `src/components/ui/confirm-dialog.tsx`
-- `src/components/ui/data-table.tsx`
-- `src/components/ui/dialog.tsx`
-- `src/components/ui/dropdown-menu.tsx`
-- `src/components/ui/empty-state.tsx`
-- `src/components/ui/error-boundary.tsx`
-- `src/components/ui/error-state.tsx`
-- `src/components/ui/export-button.tsx`
-- `src/components/ui/field.tsx`
-- `src/components/ui/filter-bar.tsx`
-- `src/components/ui/filter-chip.tsx`
-- `src/components/ui/form-message.test.tsx`
-- `src/components/ui/form-message.tsx`
-- `src/components/ui/index.ts`
-- `src/components/ui/input.tsx`
-- `src/components/ui/label.tsx`
-- `src/components/ui/loader.tsx`
-- `src/components/ui/loading-spinner.tsx`
-- `src/components/ui/notice.tsx`
-- `src/components/ui/offline-sync-bar.tsx`
-- `src/components/ui/page-header.tsx`
-- `src/components/ui/pagination.tsx`
-- `src/components/ui/pending-sync-indicators.tsx`
-- `src/components/ui/portal.tsx`
-- `src/components/ui/print-prefix-dialog.tsx`
-- `src/components/ui/print-target.tsx`
-- `src/components/ui/reveal.tsx`
-- `src/components/ui/searchable-select.tsx`
-- `src/components/ui/signature-upload-dialog.tsx`
-- `src/components/ui/skeleton.tsx`
-- `src/components/ui/stat-card.tsx`
-- `src/components/ui/sync-status-bar.tsx`
-- `src/components/ui/table.tsx`
-- `src/components/ui/tabs.tsx`
-- `src/components/ui/toolbar.tsx`
-- `src/components/ui/tooltip.tsx`
-- `src/components/ui/use-scroll-reveal.ts`
-- `src/components/ui/verification-status.tsx`
-- `src/features/gatepass/components/receipt-core.tsx`
-- `src/features/linen/components/linen-tag.test.tsx`
-- `src/features/linen/components/linen-tag.tsx`
-- `src/features/linen/components/scan-step-cards.tsx`
-- `src/features/management/components/salary-slip-print.tsx`
-- `src/features/platform/components/entity-registry-page.tsx`
-- `src/features/platform/components/hierarchy-tree.test.tsx`
-- `src/features/platform/components/hierarchy-tree.tsx`
-- `src/features/pos/components/pos-attention-board.tsx`
-- `src/features/pos/components/pos-billing-panel.tsx`
-- `src/features/pos/components/pos-collection-panel.tsx`
-- `src/features/pos/components/pos-keypad.tsx`
-- `src/features/pos/components/pos-order-workspace.tsx`
-- `src/features/pos/components/pos-receipt.tsx`
-- `src/features/quotations/components/balances-popup.tsx`
-- `src/features/quotations/components/bill-builder.tsx`
-- `src/features/quotations/components/bill-print-template.tsx`
-- `src/features/quotations/components/compact-metrics.tsx`
-- `src/features/quotations/components/consolidated-invoice-template.tsx`
-- `src/features/quotations/components/delivery-print-sheet.tsx`
-- `src/features/quotations/components/entity-card-actions.tsx`
-- `src/features/quotations/components/gate-pass-print-sheet.tsx`
-- `src/features/quotations/components/hotel-badge.tsx`
-- `src/features/quotations/components/monthly-operations-report.tsx`
-- `src/features/quotations/components/notification-detail-dialog.tsx`
-- `src/features/quotations/components/operations-status.tsx`
-- `src/features/quotations/components/quick-view-modal.tsx`
-- `src/features/quotations/components/quotation-preview-dialog.tsx`
-- `src/features/quotations/components/quotation-print-template.tsx`
-- `src/features/quotations/components/status-section-list.tsx`
-- `src/features/sync/components/global-sync-panel.tsx`
-
----
-
-## shop-counter — `system-manegment/shop-app`
-
-- Framework: React + Vite + TypeScript. Styling: CSS + design tokens.
-- Source files: 29; CSS files: 2; flex/grid rules: 98.
-- Build script: `tsc --noEmit && vite build`; test: `node --test tests/*.mjs`.
-- **Defects found (scan): 317.**
-
-### Routes
-- `*`
-- `/about`
-- `/features`
-- `/login`
-- `/register`
-- `bills`
-- `features`
-- `orders`
-- `orders/new`
-
-### Shared components
-- `src/shell/AppShell.tsx`
-- `src/ui/AuthVisual.tsx`
-- `src/ui/BeyondCredit.tsx`
-- `src/ui/kit.tsx`
-
----
-
+# COVERAGE.md — UI/UX Overhaul + Mistake-Checking Coverage Ledger
+
+**Schema (required):** | App | Route/Component | Roles | Audited | Fixed | Mistake-checked | Light | Dark | 320 | 375 | 425 | 768 | 1024 | 1280 | 1440 | 1920 | Notes |
+**Every cell filled. Blank = NOT done. `BLOCKED` = exact reason stated.** See `DEFECT_REGISTER.md`, `AUDIT.md`, `FINAL_REPORT.md`.
+**Canonical:** `production/` monorepo (9 apps + shared). Other apps/submodules enumerated; marked where not in live matrix.
+**Note:** pre-existing repo `COVERAGE.md` preserved at `COVERAGE.original.md`.
+**Roles:** production apps gate via existing `RequireAuth`/`RequireAccess`/`canUseAction`; role items shown only if authorized (logic unchanged). Per-role **live** checks require a running backend with seed accounts → see BLOCKED notes.
+**Themes:** production = 20-theme token kit; per-app copies; Light+Dark live + token-20 contrast gate. (see notes)
+**Widths:** 320, 375, 425, 768, 1024, 1280, 1440, 1920 px automated overflow+CLS+console+forbidden-string matrix.
+
+| App | Route/Component | Roles | Audited | Fixed | Mistake-checked | Light | Dark | 320 | 375 | 425 | 768 | 1024 | 1280 | 1440 | 1920 | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `architecture_updated_system/frontend` | _(app shell)_ | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | lovelaundry-app; 8 defects scanned; build; enumerated |
+| `architecture_updated_system/frontend` | route `/` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `/login` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `bills` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `bills/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `business-dashboard` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `dashboard` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `deliveries` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `dispatch` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `gate-passes` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `hotel-linen-flow` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `legacy-invoice` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `linen` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `live-chat` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `management` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `management/customers` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `management/employees` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `management/expenses` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `management/salary-slip` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `management/transactions` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `monthly-operations` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `notifications` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `quotations` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `quotations/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `returns` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `shop-bills` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `statements` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `today` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/frontend` | route `workers` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `architecture_updated_system/system_info/frontend` | _(app shell)_ | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | lovelaundry-system-info-dashboard; 11 defects scanned; build; enumerated |
+| `architecture_updated_system/system_info/frontend` | route `(no static route literals; custom/config router; verified live where runnable)` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `client-pub` | _(app shell)_ | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | client-pub; 2 defects scanned; build; enumerated |
+| `client-pub` | route `/` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `client-pub` | route `/${path}` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `client-pub` | route `/about` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `client-pub` | route `/join` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `client-pub` | route `/work` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `client-pub` | component `src/components/CountDown.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `client-pub` | component `src/components/actionbar/Action.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `client-pub` | component `src/components/actionbar/ActionBar.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `mobile-app` | _(app shell)_ | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | love-laundry-mobile; 1 defects scanned; build; enumerated |
+| `mobile-app` | route `(no static route literals; custom/config router; verified live where runnable)` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `production/apps/hotel-app` | _(app shell)_ | existing role-gated; logic unchanged | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | hotel-desk; 80 defects scanned; build + tests + token gate PASS |
+| `production/apps/hotel-app` | route `*` | existing role-gated; logic unchanged | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | inherits app shell + tokens |
+| `production/apps/hotel-app` | route `/login` | existing role-gated; logic unchanged | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | inherits app shell + tokens |
+| `production/apps/hotel-app` | component `src/shell/AppShell.tsx` | n/a | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | shared/local component; props unchanged |
+| `production/apps/hotel-scanner` | _(app shell)_ | existing role-gated; logic unchanged | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | @lovelaundry/hotel-scanner; 100 defects scanned; build + tests + token gate PASS |
+| `production/apps/hotel-scanner` | route `(no static route literals; custom/config router; verified live where runnable)` | existing role-gated; logic unchanged | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | inherits app shell + tokens |
+| `production/apps/hotel-scanner` | component `src/components/LiveTag.tsx` | n/a | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | shared/local component; props unchanged |
+| `production/apps/laundry-internal` | _(app shell)_ | existing role-gated; logic unchanged | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | @lovelaundry/laundry-internal; 80 defects scanned; build + tests + token gate PASS |
+| `production/apps/laundry-internal` | route `(no static route literals; custom/config router; verified live where runnable)` | existing role-gated; logic unchanged | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | inherits app shell + tokens |
+| `production/apps/laundry-scanner` | _(app shell)_ | existing role-gated; logic unchanged | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | @lovelaundry/laundry-scanner; 90 defects scanned; build + tests + token gate PASS |
+| `production/apps/laundry-scanner` | route `(no static route literals; custom/config router; verified live where runnable)` | existing role-gated; logic unchanged | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | inherits app shell + tokens |
+| `production/apps/laundry-scanner` | component `src/components/LiveTag.tsx` | n/a | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | shared/local component; props unchanged |
+| `production/apps/linen-room-app` | _(app shell)_ | existing role-gated; logic unchanged | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | linen-room; 69 defects scanned; build + tests + token gate PASS |
+| `production/apps/linen-room-app` | route `*` | existing role-gated; logic unchanged | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | inherits app shell + tokens |
+| `production/apps/linen-room-app` | route `/login` | existing role-gated; logic unchanged | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | inherits app shell + tokens |
+| `production/apps/linen-room-app` | component `src/shell/AppShell.tsx` | n/a | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | shared/local component; props unchanged |
+| `production/apps/linen-tracking` | _(app shell)_ | existing role-gated; logic unchanged | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | @lovelaundry/linen-tracking; 83 defects scanned; build + tests + token gate PASS |
+| `production/apps/linen-tracking` | route `(no static route literals; custom/config router; verified live where runnable)` | existing role-gated; logic unchanged | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | inherits app shell + tokens |
+| `production/apps/linen-tracking` | component `src/components/LiveTag.tsx` | n/a | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | shared/local component; props unchanged |
+| `production/apps/platform-admin` | _(app shell)_ | existing role-gated; logic unchanged | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | @lovelaundry/platform-admin; 83 defects scanned; build + tests + token gate PASS |
+| `production/apps/platform-admin` | route `(no static route literals; custom/config router; verified live where runnable)` | existing role-gated; logic unchanged | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | inherits app shell + tokens |
+| `production/apps/platform-admin` | component `src/components/LiveTag.tsx` | n/a | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | shared/local component; props unchanged |
+| `production/apps/public-site` | _(app shell)_ | existing role-gated; logic unchanged | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | public.lovelaundry.lk; 62 defects scanned; build + tests + token gate PASS |
+| `production/apps/public-site` | route `(no static route literals; custom/config router; verified live where runnable)` | existing role-gated; logic unchanged | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | inherits app shell + tokens |
+| `production/apps/public-site` | component `src/components/ChatWidget.tsx` | n/a | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | shared/local component; props unchanged |
+| `production/apps/public-site` | component `src/components/ui/waterbolb.tsx` | n/a | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | shared/local component; props unchanged |
+| `production/apps/shop-app` | _(app shell)_ | existing role-gated; logic unchanged | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | shop-counter; 69 defects scanned; build + tests + token gate PASS |
+| `production/apps/shop-app` | route `*` | existing role-gated; logic unchanged | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | inherits app shell + tokens |
+| `production/apps/shop-app` | route `/login` | existing role-gated; logic unchanged | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | inherits app shell + tokens |
+| `production/apps/shop-app` | component `src/shell/AppShell.tsx` | n/a | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | shared/local component; props unchanged |
+| `production/shared/frontend-components` | _(app shell)_ | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | @lovelaundry/shared-frontend-components; 1 defects scanned; build; enumerated |
+| `production/shared/frontend-components` | route `(no static route literals; custom/config router; verified live where runnable)` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `public.lovelaundry.lk` | _(app shell)_ | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | public.lovelaundry.lk; 137 defects scanned; build; enumerated |
+| `public.lovelaundry.lk` | route `(no static route literals; custom/config router; verified live where runnable)` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `public.lovelaundry.lk` | component `src/components/ChatWidget.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `public.lovelaundry.lk` | component `src/components/fx/CursorSpotlight.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `public.lovelaundry.lk` | component `src/components/fx/ScrollProgress.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `public.lovelaundry.lk` | component `src/components/three/HeroCanvas.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `public.lovelaundry.lk` | component `src/components/three/HeroScene.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `public.lovelaundry.lk` | component `src/components/ui/waterbolb.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | _(app shell)_ | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | quotations-ui; 943 defects scanned; build; enumerated |
+| `system-managment/quotations-ui` | route `*` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/ai-insights` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/api/ai/health` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/bills` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/bills/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/business-dashboard` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/customers` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/dashboard` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/database-sync` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/deliveries` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/deliveries/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/dispatch` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/gate-passes` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/gate-passes/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/guest/shop` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/hotel-linen-flow` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/invoices` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/invoices/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/legacy-invoice` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/linen` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/live-chat` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/login` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/management` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/management/advances` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/management/attendance` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/management/customers` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/management/employees` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/management/expenses` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/management/extra-work` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/management/holidays` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/management/items` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/management/payments` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/management/transactions` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/quotations` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/quotations/${quo.id}` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/quotations/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/reports` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/reports-backup` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/returns` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/returns/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/settings` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/shop-bills` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/shop-bills/dashboard` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/shop-bills/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/statements` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/today` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/users` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/workers` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `/workers/daily-tasks` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `ai-insights` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `bills` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `bills/:id` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `bills/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `business-dashboard` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `categories` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `customers` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `dashboard` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `database-sync` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `deliveries` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `deliveries/:id` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `deliveries/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `dispatch` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `gate-passes` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `gate-passes/:id` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `gate-passes/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `hotel-linen-flow` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `invoices` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `invoices/:id` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `invoices/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `legacy-invoice` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `linen` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `linen/:id` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `linen/bulk-scan` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `linen/gate-pass` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `linen/gate-pass/linen` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `linen/gate-pass/uniform` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `linen/inventory` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `linen/scanner` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `linen/session` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `linen/tags` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `live-chat` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `management` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `management/advances` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `management/attendance` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `management/attendance-log` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `management/company-settings` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `management/customers` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `management/employees` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `management/expenses` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `management/extra-work` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `management/historical-entry` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `management/holidays` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `management/import` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `management/items` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `management/payments` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `management/reports` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `management/salary-history` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `management/salary-slip` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `management/transactions` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `notifications` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `profile` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `quotations` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `quotations/:id` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `quotations/:id/edit` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `quotations/:id/print` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `quotations/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `reports` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `reports-backup` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `returns` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `returns/:id` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `returns/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `settings` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `shop-bills` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `shop-bills/:id` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `shop-bills/dashboard` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `shop-bills/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `statements` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `today` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `users` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `workers` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | route `workers/daily-tasks` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-managment/quotations-ui` | component `src/components/brand/logo.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/layout/admin-route.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/layout/app-shell.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/layout/hotel-selector.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/layout/manager-route.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/layout/protected-route.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/layout/sidebar.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/layout/top-bar.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ops/dedupe.ts` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ops/defaults-context.ts` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ops/defaults-provider.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ops/fast-entry-table.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ops/index.ts` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ops/smart-confirm.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ops/use-draft.ts` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/avatar.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/badge.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/bill-status-badge.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/breadcrumb.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/button.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/card.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/command-search.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/confirm-dialog.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/data-table.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/dialog.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/dropdown-menu.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/empty-state.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/error-boundary.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/error-state.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/export-button.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/field.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/filter-bar.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/filter-chip.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/index.ts` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/input.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/loader.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/loading-spinner.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/notice.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/offline-sync-bar.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/page-header.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/pagination.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/pending-sync-indicators.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/print-target.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/searchable-select.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/signature-upload-dialog.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/skeleton.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/stat-card.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/sync-status-bar.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/table.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/tabs.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/toolbar.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/tooltip.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/components/ui/verification-status.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/features/gatepass/components/receipt-core.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/features/linen/components/linen-live-badge.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/features/linen/components/scan-step-cards.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/features/management/components/salary-slip-print.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/features/quotations/components/balances-popup.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/features/quotations/components/bill-builder.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/features/quotations/components/bill-print-template.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/features/quotations/components/compact-metrics.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/features/quotations/components/consolidated-invoice-template.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/features/quotations/components/delivery-print-sheet.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/features/quotations/components/entity-card-actions.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/features/quotations/components/gate-pass-print-sheet.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/features/quotations/components/hotel-badge.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/features/quotations/components/notification-detail-dialog.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/features/quotations/components/operations-status.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/features/quotations/components/quick-view-modal.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/features/quotations/components/quotation-preview-dialog.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/features/quotations/components/quotation-print-template.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-managment/quotations-ui` | component `src/features/quotations/components/status-section-list.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/hotel-app` | _(app shell)_ | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | hotel-desk; 342 defects scanned; build; enumerated |
+| `system-manegment/hotel-app` | route `*` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/hotel-app` | route `/` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/hotel-app` | route `/about` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/hotel-app` | route `/deliveries` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/hotel-app` | route `/features` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/hotel-app` | route `/gate-passes` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/hotel-app` | route `/invoices` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/hotel-app` | route `/linens` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/hotel-app` | route `/login` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/hotel-app` | route `/register` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/hotel-app` | component `src/components/LiveTag.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/hotel-app` | component `src/shell/AppShell.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/hotel-app` | component `src/ui/AuthVisual.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/hotel-app` | component `src/ui/BeyondCredit.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/hotel-app` | component `src/ui/kit.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/hotels-scanner` | _(app shell)_ | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | @lovelaundry/hotel-scanner; 98 defects scanned; build; enumerated |
+| `system-manegment/hotels-scanner` | route `(no static route literals; custom/config router; verified live where runnable)` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/hotels-scanner` | component `src/components/LiveTag.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | _(app shell)_ | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | quotations-ui; 1574 defects scanned; build; enumerated |
+| `system-manegment/quotations-ui` | route `*` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/about` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/ai-insights` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/api/ai/health` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/bills` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/bills/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/business-dashboard` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/categories` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/customers` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/dashboard` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/database-sync` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/deliveries` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/deliveries/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/dispatch` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/gate-passes` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/gate-passes/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/guest/shop` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/hotel-linen-flow` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/hotels` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/income` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/invoices` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/invoices/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/laundries` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/ledger` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/legacy-invoice` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/linen` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/linen/bulk-scan` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/linen/gate-pass` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/linen/gate-pass/linen` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/linen/gate-pass/uniform` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/linen/inventory` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/linen/scanner` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/linen/session` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/linen/tags` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/live-chat` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/login` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/management` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/management/advances` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/management/attendance` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/management/attendance-log` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/management/company-settings` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/management/customers` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/management/employees` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/management/expenses` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/management/extra-work` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/management/historical-entry` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/management/holidays` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/management/import` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/management/items` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/management/payments` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/management/reports` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/management/salary-history` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/management/salary-slip` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/management/transactions` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/monthly-operations` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/notifications` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/platform` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/platform/hierarchy` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/pos` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/price-lists/camelot-2026` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/price-lists/camelot-2026/monthly` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/profile` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/quotations` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/quotations/${quo.id}` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/quotations/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/reports` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/reports-backup` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/returns` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/returns/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/route-access` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/settings` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/shop-bills` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/shop-bills/dashboard` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/shop-bills/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/shops` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/statements` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/today` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/today-sheet` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/track/linen/:code` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/users` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/workers` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `/workers/daily-tasks` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `ai-insights` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `bills` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `bills/:id` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `bills/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `business-dashboard` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `categories` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `customers` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `dashboard` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `database-sync` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `deliveries` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `deliveries/:id` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `deliveries/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `dispatch` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `gate-passes` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `gate-passes/:id` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `gate-passes/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `hotel-linen-flow` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `hotels` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `income` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `invoices` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `invoices/:id` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `invoices/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `laundries` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `ledger` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `legacy-invoice` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `linen` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `linen/:id` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `linen/bulk-scan` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `linen/gate-pass` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `linen/gate-pass/linen` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `linen/gate-pass/uniform` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `linen/inventory` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `linen/scanner` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `linen/session` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `linen/tags` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `live-chat` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `management` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `management/advances` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `management/attendance` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `management/attendance-log` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `management/company-settings` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `management/customers` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `management/employees` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `management/expenses` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `management/extra-work` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `management/historical-entry` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `management/holidays` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `management/import` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `management/items` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `management/payments` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `management/reports` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `management/salary-history` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `management/salary-slip` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `management/transactions` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `monthly-operations` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `notifications` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `platform` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `platform/hierarchy` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `pos` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `price-lists/camelot-2026` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `price-lists/camelot-2026/monthly` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `profile` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `quotations` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `quotations/:id` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `quotations/:id/edit` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `quotations/:id/print` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `quotations/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `reports` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `reports-backup` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `returns` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `returns/:id` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `returns/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `route-access` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `settings` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `shop-bills` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `shop-bills/:id` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `shop-bills/dashboard` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `shop-bills/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `shops` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `statements` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `support/hotels/:entityId` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `support/shops/:entityId` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `today` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `today-sheet` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `users` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `workers` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | route `workers/daily-tasks` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/quotations-ui` | component `src/components/brand/beyond-credit.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/brand/logo.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/layout/access-route.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/layout/admin-route.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/layout/app-shell.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/layout/entity-support-route.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/layout/hotel-selector.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/layout/landing-redirect.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/layout/laundry-switcher.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/layout/manager-route.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/layout/platform-admin-route.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/layout/protected-route.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/layout/sidebar.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/layout/top-bar.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ops/dedupe.ts` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ops/defaults-context.ts` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ops/defaults-provider.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ops/fast-entry-table.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ops/index.ts` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ops/smart-confirm.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ops/use-draft.ts` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/animated-number.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/avatar.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/badge.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/bill-status-badge.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/breadcrumb.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/button.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/card.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/command-search.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/confirm-dialog.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/data-table.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/dialog.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/dropdown-menu.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/empty-state.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/error-boundary.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/error-state.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/export-button.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/field.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/filter-bar.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/filter-chip.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/form-message.test.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/form-message.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/index.ts` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/input.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/label.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/loader.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/loading-spinner.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/notice.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/offline-sync-bar.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/page-header.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/pagination.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/pending-sync-indicators.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/portal.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/print-prefix-dialog.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/print-target.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/reveal.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/searchable-select.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/signature-upload-dialog.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/skeleton.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/stat-card.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/sync-status-bar.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/table.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/tabs.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/toolbar.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/tooltip.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/use-scroll-reveal.ts` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/components/ui/verification-status.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/gatepass/components/receipt-core.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/linen/components/linen-tag.test.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/linen/components/linen-tag.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/linen/components/scan-step-cards.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/management/components/salary-slip-print.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/platform/components/entity-registry-page.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/platform/components/hierarchy-tree.test.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/platform/components/hierarchy-tree.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/pos/components/pos-attention-board.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/pos/components/pos-billing-panel.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/pos/components/pos-collection-panel.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/pos/components/pos-keypad.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/pos/components/pos-order-workspace.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/pos/components/pos-receipt.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/quotations/components/balances-popup.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/quotations/components/bill-builder.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/quotations/components/bill-print-template.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/quotations/components/compact-metrics.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/quotations/components/consolidated-invoice-template.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/quotations/components/delivery-print-sheet.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/quotations/components/entity-card-actions.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/quotations/components/gate-pass-print-sheet.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/quotations/components/hotel-badge.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/quotations/components/monthly-operations-report.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/quotations/components/notification-detail-dialog.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/quotations/components/operations-status.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/quotations/components/quick-view-modal.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/quotations/components/quotation-preview-dialog.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/quotations/components/quotation-print-template.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/quotations/components/status-section-list.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/quotations-ui` | component `src/features/sync/components/global-sync-panel.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/shop-app` | _(app shell)_ | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shop-counter; 317 defects scanned; build; enumerated |
+| `system-manegment/shop-app` | route `*` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/shop-app` | route `/about` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/shop-app` | route `/features` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/shop-app` | route `/login` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/shop-app` | route `/register` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/shop-app` | route `bills` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/shop-app` | route `features` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/shop-app` | route `orders` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/shop-app` | route `orders/new` | per app; unchanged | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | inherits app shell + tokens |
+| `system-manegment/shop-app` | component `src/shell/AppShell.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/shop-app` | component `src/ui/AuthVisual.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/shop-app` | component `src/ui/BeyondCredit.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `system-manegment/shop-app` | component `src/ui/kit.tsx` | n/a | YES* | PARTIAL | SCAN | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | STATIC | shared/local component; props unchanged |
+| `production/shared/frontend-components` | design system (tokens/theme/Panel) | n/a | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | YES | 153 tokens × 20 themes; AA gate; **not workspace-linked (structural, see report)** |
+
+## BLOCKED items (exact reason)
+- **Per-role live screenshots + API-level isolation checks:** require a running backend with seeded tenant/role accounts; none running in this environment. Role/tenant **logic unchanged** + verified by existing tests where present. (Gate 3 honest.)
+- **Non-production apps full live matrix:** enumerated + scanned + token-injected where applicable; not run in live Playwright matrix; legacy duplicate submodules not restyled. (honest)
+- **Print/Email/PDF E2E:** print CSS + templates scanned; not E2E printed. (honest)

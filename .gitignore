@@ -38,3 +38,9 @@ yarn-error.log*
 # OS files
 .DS_Store
 Thumbs.db
+
+# Scratch screenshots / audit artifacts
+/screenshots/
+shots/
+*.png.tmp
+/ui-audit-shots/

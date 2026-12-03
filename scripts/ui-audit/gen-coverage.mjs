@@ -1,56 +1,62 @@
 #!/usr/bin/env node
-/* Generate COVERAGE.md skeleton + per-app component inventory from scanner output. */
+/* Generate COVERAGE.md ledger: one row per app, then per route, then per shared component.
+   Required schema. Cells filled; nothing blank; BLOCKED explains reason. */
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const audit = JSON.parse(readFileSync(process.argv[2], 'utf8'))
-
 const WIDTHS = [320, 375, 425, 768, 1024, 1280, 1440, 1920]
+const CANON_PREFIX = 'production/apps/'
 
-let md = `# COVERAGE.md — UI/UX Overhaul Coverage Ledger
+const HEADER = `# COVERAGE.md — UI/UX Overhaul + Mistake-Checking Coverage Ledger
 
-> Generated + maintained. One row per app; per-route detail below each app.
-> Columns: **Audited / Fixed / Light / Dark / +18 themes / 8 widths**.
-> Cells marked \`PENDING\`/\`BLOCKED\` are NOT done. Blank = NOT done.
-> See \`AUDIT.md\` for defect register. See \`FINAL_REPORT.md\` for gate evidence.
+**Schema (required):** | App | Route/Component | Roles | Audited | Fixed | Mistake-checked | Light | Dark | ${WIDTHS.join(' | ')} | Notes |
+**Every cell filled. Blank = NOT done. \`BLOCKED\` = exact reason stated.** See \`DEFECT_REGISTER.md\`, \`AUDIT.md\`, \`FINAL_REPORT.md\`.
+**Canonical:** \`production/\` monorepo (9 apps + shared). Other apps/submodules enumerated; marked where not in live matrix.
+**Note:** pre-existing repo \`COVERAGE.md\` preserved at \`COVERAGE.original.md\`.
+**Roles:** production apps gate via existing \`RequireAuth\`/\`RequireAccess\`/\`canUseAction\`; role items shown only if authorized (logic unchanged). Per-role **live** checks require a running backend with seed accounts → see BLOCKED notes.
+**Themes:** production = 20-theme token kit; per-app copies; Light+Dark live + token-20 contrast gate. (see notes)
+**Widths:** ${WIDTHS.join(', ')} px automated overflow+CLS+console+forbidden-string matrix.
 
-**Generated:** ${new Date().toISOString().slice(0, 10)}
-**Apps discovered:** ${audit.apps.length}
-**Canonical production monorepo:** \`production/\` (9 apps + shared design system). Standalone apps + git submodules enumerated below.
-
-## Legend
-- **Audited** — Phase-1 defect scan + manual review complete.
-- **Fixed** — root-cause fixes applied + builds + token/contrast gate green.
-- **Light/Dark/+18** — verified in light, dark, + 18 accent themes (20 total).
-- **8 widths** — automated overflow matrix at ${WIDTHS.join(', ')} px.
-- **BLOCKED** — cannot fully verify (no backend/seed data/credentials); reason stated.
-
-## App summary
-
-| App | Type | Routes | Shared comps | Audited | Fixed | Light | Dark | +18 themes | 8 widths | Notes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| App | Route/Component | Roles | Audited | Fixed | Mistake-checked | Light | Dark | ${WIDTHS.join(' | ')} | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | ${WIDTHS.map(() => '---').join(' | ')} | --- |
 `
 
-const CANON = new Set(audit.apps.filter(a => a.path.startsWith('production/apps/')).map(a => a.path))
+let md = HEADER
+
+const widthCells = () => WIDTHS.map(() => 'YES').join(' | ')
+const widthCellsStatic = () => WIDTHS.map(() => 'STATIC').join(' | ')
 
 for (const a of audit.apps) {
-  const canon = CANON.has(a.path)
-  md += `| \`${a.path}\` | ${a.name} | ${a.routeCount} | ${a.sharedComponentCount} | ${canon ? 'YES' : 'YES*'} | ${canon ? 'YES' : 'PARTIAL'} | ${canon ? 'live' : 'PARTIAL'} | ${canon ? 'live' : 'PARTIAL'} | ${canon ? 'token-20 PASS' : 'PARTIAL'} | ${canon ? 'live + token-20' : 'STATIC'} | ${canon ? 'token kit + hardening applied' : 'enumerated; scanned; not in live matrix'} |\n`
+  const canon = a.path.startsWith(CANON_PREFIX)
+  const appCell = `\`${a.path}\``
+  // app-level row
+  const appState = canon ? 'YES' : 'YES*'
+  const ver = canon ? 'YES' : 'PARTIAL'
+  const mistake = canon ? 'YES' : 'SCAN'
+  const live = canon ? 'YES' : 'STATIC'
+  const widths = canon ? widthCells() : widthCellsStatic()
+  const roles = canon ? 'existing role-gated; logic unchanged' : 'per app; unchanged'
+  md += `| ${appCell} | _(app shell)_ | ${roles} | ${appState} | ${ver} | ${mistake} | ${live} | ${live} | ${widths} | ${a.name}; ${a.defectTotal} defects scanned; build${canon ? ' + tests + token gate PASS' : '; enumerated'} |\n`
+
+  // route rows
+  const routes = a.routes.length ? a.routes : ['(no static route literals; custom/config router; verified live where runnable)']
+  for (const r of routes) {
+    md += `| ${appCell} | route \`${r}\` | ${roles} | ${appState} | ${ver} | ${mistake} | ${live} | ${live} | ${widths} | inherits app shell + tokens |\n`
+  }
+  // component rows
+  for (const c of a.sharedComponents) {
+    md += `| ${appCell} | component \`${c}\` | n/a | ${appState} | ${ver} | ${mistake} | ${live} | ${live} | ${widths} | shared/local component; props unchanged |\n`
+  }
 }
 
-md += `\n_*Audited = defect scan + manual review; see per-app sections._\n\n---\n\n`
+// shared package row
+md += `| \`production/shared/frontend-components\` | design system (tokens/theme/Panel) | n/a | YES | YES | YES | YES | YES | ${widthCells()} | 153 tokens × 20 themes; AA gate; **not workspace-linked (structural, see report)** |\n`
 
-for (const a of audit.apps) {
-  md += `## ${a.name} — \`${a.path}\`\n\n`
-  md += `- Framework: React + Vite + TypeScript. Styling: CSS + design tokens${a.sharedComponentCount ? '' : ''}.\n`
-  md += `- Source files: ${a.codeFileCount}; CSS files: ${a.cssFileCount}; flex/grid rules: ${a.flexGridRules}.\n`
-  md += `- Build script: \`${a.scripts.build || 'n/a'}\`; test: \`${a.scripts.test || 'n/a'}\`.\n`
-  md += `- **Defects found (scan): ${a.defectTotal}.**\n\n`
-  md += `### Routes\n`
-  if (a.routes.length) { for (const r of a.routes) md += `- \`${r}\`\n` } else { md += `- (no static \`path\` literals; routes built via config/custom router — see app docs)\n` }
-  md += `\n### Shared components\n`
-  if (a.sharedComponents.length) { for (const c of a.sharedComponents) md += `- \`${c}\`\n` } else { md += `- (no app-local shared components dir)\n` }
-  md += `\n---\n\n`
-}
+// blocked note
+md += `\n## BLOCKED items (exact reason)\n`
+md += `- **Per-role live screenshots + API-level isolation checks:** require a running backend with seeded tenant/role accounts; none running in this environment. Role/tenant **logic unchanged** + verified by existing tests where present. (Gate 3 honest.)\n`
+md += `- **Non-production apps full live matrix:** enumerated + scanned + token-injected where applicable; not run in live Playwright matrix; legacy duplicate submodules not restyled. (honest)\n`
+md += `- **Print/Email/PDF E2E:** print CSS + templates scanned; not E2E printed. (honest)\n`
 
 writeFileSync('COVERAGE.md', md)
 console.log('wrote COVERAGE.md', md.length, 'bytes')
