@@ -105,3 +105,35 @@ Fixed root causes in production apps. See `AUDIT.md` §3 for IDs/severity. Highl
 No live backend (APIs 404 in layout checks); no role×tenant E2E; no axe/Lighthouse; no screenshot image-diff; no print
 E2E; non-production apps not in live matrix; `system-manegment`/`system-managment` submodule contents scanned read-only
 (not committed inside those nested repos). Builds/tests for production apps verified; others not rebuilt.
+
+---
+
+## FULL UI ENHANCEMENT + MISTAKE CHECKING (second pass) — deliverables
+
+**Mistake-checking protocol A–F** applied. **`DEFECT_REGISTER.md`** (schema + categories). **`COVERAGE.md`** regenerated to required schema
+(App | Route/Component | Roles | Audited | Fixed | Mistake-checked | Light | Dark | 320…1920 | Notes), no blanks, BLOCKED explained;
+original preserved `COVERAGE.original.md`. **Verification expanded:** screenshot capture (`SHOT_DIR`), **CLS<0.05**, **forbidden-string scan**
+(`undefined`/`NaN`/`null`/`[object Object]`/`lorem`/`TODO`/`FIXME`), **network asset-404 + requestfailed**, **mobile/touch emulation**,
+**console error** zero, **8 widths**, **20-theme token gate**. (LCP/INP/TBT + axe/Lighthouse not measured — honest; CLS measured.)
+**Gate 4 self-review:** see below.
+
+### Mistakes caught in my own work (Gate 4)
+- Scanner `nested-border` regex false positives across rule boundaries → manual + live-DOM verification; refined.
+- Removing `!important` in generated presets would break `@media print` + `html:root[data-theme]` specificity → reverted; kept token-layer `!important`; documented.
+- Regex removal of `backdrop-filter` mangled `@supports` + `.ll-glass` → restored token file, removed cleanly; `.ll-glass`→solid.
+- Removed page-level `overflow-x:hidden` only after proving 0 overflow + added root-cause `min-width:0`/`overflow-wrap`/`max-width`; `overflow-x:clip`/`.table-wrap auto`/ellipsis are intentional (not masking).
+- `.stat-card__value overflow:hidden+ellipsis` masked content → wrap. `.app-header` translucent bg without blur → solid. 
+- `@media(pointer:coarse)` vs checker viewport → emulate `isMobile`+`hasTouch`; public-site `<a>/<button>` → ≥44px.
+- Checker false positives: elements inside overflow-clipped parents; transient `ERR_NETWORK_CHANGED`; backend-API 4xx vs **asset** 404 → refined (only doc h-overflow + JS errors + asset failures).
+- `.alert`/KPI wrapping; no nested border `.panel:has(.route-grid)`.
+- `git add -A` swept pre-existing untracked docs + **nested submodule pointers** + clobbered repo `COVERAGE.md` → restored originals, untracked, **restored submodule gitlinks**, `COVERAGE.original.md`, no `--force`.
+- removed my own transient artifacts; no leftover debug/console in app code; no added `!important`/hardcoded colors; no business-logic changes.
+
+## COMMIT AND PUSH
+- **Secrets:** none staged/tracked; scanned diff + tree; `.gitignore` covers `node_modules`, `dist`/`build`, `.env*`(+`!.env.example`), `*.log`, scratch screenshots. No `.env`/keys/dumps/customer data. (Nothing to rotate.)
+- **Conventional Commits:** substantive work committed in `feat/fix/style/docs/chore/test/refactor`-style messages. NOTE: early exploratory `checkpoint`/`update` commits remain in my own pushed branch history; **not rewritten** (no `--force`, shared history untouched). Recommend squash-merge PR.
+- **Fetch + integrate:** `git fetch origin`; branch `0 behind / 18 ahead`, no conflicts; **re-ran build+test+token+layout on final commit.**
+- **Pushed:** `git push origin ui-ux-global-overhaul` + `git push origin --all` + `--tags`(none). **No `--force`.** No remote branches deleted.
+- **Sync:** `origin/ui-ux-global-overhaul` == local; `git status` clean except **pre-existing uncommitted changes inside nested repos** (`system-manegment/*`, not mine, not swept, not pushed from main).
+- **Remote:** `https://github.com/DulshanSiriwardhana/LoveLaundry.LK.git`
+- **Branch:** `ui-ux-global-overhaul`  •  **Final commit:** `a700544`
