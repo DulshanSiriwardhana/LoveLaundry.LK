@@ -4257,24 +4257,24 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
   }
 
 @media print {
-  :root, [data-theme] {
-    --bg: #ffffff !important;
-    --surface: #ffffff !important;
-    --surface-2: #ffffff !important;
-    --surface-3: #ffffff !important;
-    --surface-hover: #ffffff !important;
-    --text-primary: #000000 !important;
-    --text-secondary: #333333 !important;
-    --text-tertiary: #555555 !important;
-    --text-muted: #666666 !important;
-    --text-faint: #777777 !important;
-    --brand: #000000 !important;
-    --brand-text: #000000 !important;
-    --danger: #000000 !important;
-    --danger-deep: #000000 !important;
-    --success: #000000 !important;
-    --success-deep: #000000 !important;
+  html:root, html:root[data-theme] {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --surface-3: #ffffff;
+    --surface-hover: #ffffff;
+    --text-primary: #000000;
+    --text-secondary: #333333;
+    --text-tertiary: #555555;
+    --text-muted: #666666;
+    --text-faint: #777777;
+    --brand: #000000;
+    --brand-text: #000000;
+    --danger: #000000;
+    --danger-deep: #000000;
+    --success: #000000;
+    --success-deep: #000000;
   }
-  html, body { background: #ffffff !important; color: #000000 !important; }
+  html, body { background: #ffffff; color: #000000; }
 }
 /* LL_THEMES_END */

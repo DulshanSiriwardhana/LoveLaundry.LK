@@ -84,7 +84,7 @@ Fixed root causes in production apps. See `AUDIT.md` §3 for IDs/severity. Highl
 - **D-DUP-COMP / D-DUP structural:** per-app `.btn/.panel/.stat-card/.field` + 3846-line token copies; shared pkg not
   workspace-linked. Recommend `npm workspaces` in `production/`, consolidate components into shared pkg, single
   `design-tokens.css`, sync script. No behavior change.
-- **`!important`** retained in token layer (generated presets + print + reduced-motion). Recommend removing generated
+- **`!important`** retained **only** for `prefers-reduced-motion`; generated presets + print no longer use it. Recommend removing generated
   `!important` once legacy `:root.dark`/`.dark` conflicts confirmed absent (tested safe on shop-app; not applied repo-wide).
 - **`system-manegment/quotations-ui` + `system-managment/quotations-ui`:** very large, heavily hard-coded, print/PDF
   invoice/gate-pass templates + fixed widths; `!important`. **Enumerated + scanned, NOT restyled.** Recommend migrating to
@@ -137,3 +137,7 @@ original preserved `COVERAGE.original.md`. **Verification expanded:** screenshot
 - **Sync:** `origin/ui-ux-global-overhaul` == local; `git status` clean except **pre-existing uncommitted changes inside nested repos** (`system-manegment/*`, not mine, not swept, not pushed from main).
 - **Remote:** `https://github.com/DulshanSiriwardhana/LoveLaundry.LK.git`
 - **Branch:** `ui-ux-global-overhaul`  •  **Final commit:** `f19c202` (report commit; see `git log -1`)
+
+## DEEP UPDATE (this pass)
+- **Removed `!important` repo-wide in production token layer** (all 9 apps): generated `html:root[data-theme='X']` presets no longer use `!important`; **`@media print`** now uses higher-specificity `html:root, html:root[data-theme]` + source order instead of `!important`; **`@media(prefers-reduced-motion)` keeps `!important`** (correct). **Only 4 `!important` remain per app** (reduced-motion). No `!important` patches in app CSS. 
+- Re-ran: build all 9 ✓, tests ✓, token completeness + AA ×9 ✓, **Playwright 8-width × light+dark × routes → 0** (shop-app 80, hotel-app 80, platform-admin 160). 
