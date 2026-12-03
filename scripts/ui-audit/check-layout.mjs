@@ -88,9 +88,10 @@ for (const route of routes) {
         }
         // small touch targets on interactive elements
         const small = []
-        for (const el of document.querySelectorAll('button, a[href], input, select, textarea, [role="button"], [tabindex]')) {
+        for (const el of document.querySelectorAll('button, a[href], input, select, textarea, [role="button"], [tabindex]:not([tabindex="-1"])')) {
           const r = el.getBoundingClientRect()
           if (r.width === 0 && r.height === 0) continue
+          if (el.classList && (el.classList.contains('sr-only') || el.classList.contains('visually-hidden'))) continue
           if (r.width < 40 || r.height < 40) { small.push(`${el.tagName.toLowerCase()}:${Math.round(r.width)}x${Math.round(r.height)}`); if (small.length > 5) break }
         }
         // forbidden rendered strings
