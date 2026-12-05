@@ -40,3 +40,35 @@ Canonical **production monorepo (9 apps + shared)** full; **quotations-ui** incl
 
 ## Honest limits
 No live Mongo/JWT backend + seeded data in this env; `allow_credentials`/CORS-all documented; `salary:read`; `taken_by_employee_name` plaintext in expense (employee name encrypted at rest); not run vs production; `system-managment` not updated.
+
+---
+
+## QR bulk tag printing + printed state (2026-12-05) — implementation + QA evidence
+
+### Implemented
+- **Print engine** `src/features/linen/lib/tag-print.ts`: `buildTagPrintHtml` now takes a full
+  `TagPrintOptions` (template `classic|love`, tag width/height mm, tag padding/margins, attach gap mm,
+  QR size px, identifier medium `qr|barcode`, show barcode/hotel/UID, page size `A4|A5|Letter`, margin mm,
+  border). Defaults reproduce the previous production layout byte-for-byte in behaviour.
+- **Branded template** (`love`): Love Laundry logo at top + nice design, middle QR/barcode, UID then
+  hotel name, border covering, margins/padding, attach gap; classic template preserved.
+- **Print window**: `openTagPrintWindow` (popup + iframe fallback), one guarded `window.print()`.
+- **Print options dialog** `src/features/linen/components/tag-print-dialog.tsx` + shared hook
+  `src/features/linen/hooks/useTagPrintOptions.ts` (single source of truth).
+- **Tag generator**: uses the shared dialog; live preview (`TagCard`) reflects template/dimension/middle.
+- **Inventory bulk print**: row checkboxes (+ select-all via header) → selection bar → "Print selected"
+  → same print job; printed tags recorded via `src/features/linen/lib/printed-tags.ts` (`markPrintedBatch`,
+  `isPrinted`) and shown as a "Printed" badge in the inventory rows.
+- Range bulk print: existing generate flow (quantity + start number) → print all, now with options.
+
+### QA evidence (this pass)
+- `tsc -b` ✓ · `npm run build` ✓ · `vitest` **20 files / 163 tests passed** (incl. new tag-print options
+  tests: batch order, hotel/UID lines, template+dimension options, hide UID/hotel, escaping, large batch).
+- Playwright `check-layout.mjs` on `quotations-ui/dist` for `/linen/inventory`, `/linen/tags`, `/linen`
+  × light+dark × 8 widths → **checks: 48 failures: 0** (24/24 per theme).
+- Source-contract tests still green: `<LinenTagCompact ` ×2, `data-linen-card="inventory"`, no
+  `>{linen.linen_id}<`, `hidden…sm:block`, `space-y-2 sm:hidden`, `break-words`, `min-h-10`.
+
+### Honest limits added
+QR bulk printing verified at the print-engine + layout layer; live print-to-printer hardware, real
+browser print dialog, live backend tag generation, and role×tenant E2E remain open as before.
