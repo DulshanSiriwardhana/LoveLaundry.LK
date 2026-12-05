@@ -72,3 +72,34 @@ No live Mongo/JWT backend + seeded data in this env; `allow_credentials`/CORS-al
 ### Honest limits added
 QR bulk printing verified at the print-engine + layout layer; live print-to-printer hardware, real
 browser print dialog, live backend tag generation, and role×tenant E2E remain open as before.
+
+---
+
+## Dynamic linen identification label generator — reference design update (2026-12-05)
+
+### Implemented
+- **Print engine** `src/features/linen/lib/tag-print.ts`: branded (`love`) template now reproduces the
+  uploaded reference label — vertical rectangular sheet, white background, thin black **rounded** outer
+  border, circular logo top center with thin black outline + symmetric black floral/swirl ornaments,
+  middle QR (high error correction `H`) centrally below logo/decor, bottom CODE128 barcode from the
+  linen ID with the human-readable ID underneath, bold uppercase centered organisation name at bottom.
+- New options: `borderRadiusMm` (rounded outer border), `ornaments` (floral/swirl on/off), per-tag
+  `logoText` (configurable circular-logo mark). `qrSvgString` now defaults to error correction `H`.
+- **Branded defaults** now the reference design: love template `45mm × 70mm` vertical sheet, padding 3mm,
+  QR 60px, border radius 2mm, ornaments on; classic template preserved (63mm × 33mm, radius 0).
+- **Print options dialog** `src/features/linen/components/tag-print-dialog.tsx` + shared hook
+  `src/features/linen/hooks/useTagPrintOptions.ts`: added border-radius + ornaments controls.
+- **Live preview** `TagCard` in `src/features/linen/pages/linen-tag-generator.tsx` mirrors the printed
+  markup (logo row, ornaments, QR, barcode, UID, org name) and passes the org logo initial.
+
+### QA evidence (this pass)
+- `tsc -b` ✓ · `npm run build` ✓ · `vitest` **20 files / 169 tests passed** (tag-print suite now 14 tests:
+  batch order, hotel/UID lines, reference design elements, vertical defaults, bare CODE128 medium,
+  ornaments toggle, org initial, high error correction QR).
+- Lint: no new warnings (only pre-existing).
+
+### Honest limits added
+Reference design reproduced at the print-engine + preview layer (print window/options/preview all
+share one implementation); live printer hardware, real browser print dialog, real scan-readability of
+the printed QR/barcodes and remaining template-management/designer/bulk-PDF scope remain open as before.
+
